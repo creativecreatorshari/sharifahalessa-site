@@ -496,7 +496,7 @@ body.portrait:not(.open):not(.reading) .hint{display:block!important;opacity:1;p
 <h1 class="name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sharifah AlEssa</h1>
 </header>
 <noscript><p style="position:fixed;inset:auto 16px 16px;z-index:9;background:#FAF7F2;color:#1A1416;padding:16px">This library needs JavaScript. <a href="portfolio.html">Read the text version</a>.</p></noscript>
-<p class="hint">Choose a shelf by its name.</p>
+
 <section id="drawer" aria-label="Shelf" aria-hidden="true">
 <div class="dhead"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><span class="dplaque" id="dtitle"></span><p class="dnote" id="dnote"></p></div><button class="x" id="dclose" aria-label="Close the shelf">×</button></div>
 <div class="shelf" id="shelf"></div>
@@ -538,7 +538,7 @@ sections.forEach((s,i)=>{
 stage.style.width=IMG_W+'px';stage.style.height=IMG_H+'px';
 let portrait=false,base=null;
 function layout(fx,fy){
- const vw=view.clientWidth,vh=view.clientHeight;portrait=vw/vh<1.05;document.body.classList.toggle('portrait',portrait);scale=portrait?Math.max(vw/IMG_W,Math.min(vh*.6/IMG_H,.62)):Math.max(vw/IMG_W,vh*.86/IMG_H);
+ const vw=view.clientWidth,vh=view.clientHeight;portrait=vw/vh<1.05;document.body.classList.toggle('portrait',portrait);scale=Math.max(vw/IMG_W,vh/IMG_H);
  const w=IMG_W*scale,h=IMG_H*scale;minX=vw-w;minY=vh-h;
  if(fx!==undefined){offX=vw/2-fx*w;offY=vh/2-fy*h}
  clamp();apply();
@@ -547,7 +547,7 @@ function clamp(){const w=IMG_W*scale,h=IMG_H*scale,vw=view.clientWidth,vh=view.c
 let startX=null;const wallBay=stage.querySelector('.bay.wall');
 function findWall(){if(startX===null||!wallBay||wallBay.classList.contains('found'))return;if(IMG_W*scale<=view.clientWidth+2){clearTimeout(findWall.t);findWall.t=setTimeout(()=>wallBay.classList.add('found'),4500);return}if(Math.abs(offX-startX)<40)return;const cx=offX+190*scale;if(cx>30&&cx<view.clientWidth-30){wallBay.classList.add('found')}}
 function apply(){stage.style.transform=`translate(${offX}px,${offY}px) scale(${scale})`;document.body.classList.toggle('tiny',scale<2.2);document.body.classList.toggle('mini',scale<.7);document.body.classList.toggle('tight',scale<.8);const _pf=Math.min(24.5,Math.max(12.5,11.5/scale));stage.style.setProperty('--pf',_pf+'px');const _fits=IMG_W*scale<=view.clientWidth+2;document.body.classList.toggle('fits',_fits);const _vr=view.getBoundingClientRect();document.body.style.setProperty('--ib',(_vr.top+offY+IMG_H*scale)+'px');const _h=document.querySelector('.hint');if(_h)_h.textContent=_fits?'Tap a shelf name, then a book.':'Swipe along the shelves, then tap a name.';const ix=document.getElementById('idx');if(ix)ix.style.top=(view.getBoundingClientRect().top+offY+IMG_H*scale+26)+'px';findWall()}
-layout(.64,.5);startX=offX;addEventListener('resize',()=>{if(openIdx>=0){base=null;layout();base={offX,offY,scale};zoomTo(sections[openIdx])}else layout()});
+layout(.64,.5);startX=offX;if(portrait&&!reduce&&!location.hash){const fx=offX;layout(.12,.5);requestAnimationFrame(()=>requestAnimationFrame(()=>{stage.style.transition='transform 2.8s cubic-bezier(.45,0,.2,1)';offX=fx;clamp();apply();setTimeout(()=>{stage.style.transition=''},2900)}))}addEventListener('resize',()=>{if(openIdx>=0){base=null;layout();base={offX,offY,scale};zoomTo(sections[openIdx])}else layout()});
 const pan=d=>{stage.classList.add('anim');offX+=d*138*scale;clamp();apply();setTimeout(()=>stage.classList.remove('anim'),950)};
 document.getElementById('prev').addEventListener('click',()=>pan(1));document.getElementById('next').addEventListener('click',()=>pan(-1));
 let drag=false,sx=0,sy=0,ox=0,oy=0,moved=false;
@@ -624,5 +624,9 @@ fromHash();addEventListener('hashchange',fromHash);
 addEventListener('keydown',e=>{if(e.key==='Escape'){if(book.classList.contains('show'))closeBook();else closeShelf()}});
 }
 </script>
+<style id="room">/* the room fills the screen; no prompt line; Awards sits on its own wall */
+body.portrait .arrow{top:auto!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;margin-top:0!important}
+.bay.wall .plaque{opacity:1!important;top:40px!important;transform:translateX(-50%) skewY(9deg)!important}
+</style>
 </body>
 </html>
