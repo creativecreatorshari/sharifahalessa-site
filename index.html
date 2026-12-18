@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sharifah AlEssa · The Library</title>
+<meta name="claude:search" content="A personal portfolio website shown as a photo of a real home library. Visitors click the shelf names on the bookcases to open shelves of book spines, each book a talk, award or project with a photo and its short story. Also known as a public CV, speaker site or architect portfolio.">
+<meta name="description" content="Sharifah AlEssa: architect, founder of the Life Jacket Shelter (LJS1), keynote speaker in Arabic and English.">
+<link rel="canonical" href="https://www.sharifahalessa.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="Sharifah AlEssa · The Library">
+<meta property="og:description" content="Sharifah AlEssa: architect, founder of the Life Jacket Shelter (LJS1), keynote speaker in Arabic and English."><meta property="og:image" content="https://www.sharifahalessa.com/img/library.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Sharifah AlEssa", "jobTitle": "Architect, innovator and speaker", "url": "https://www.sharifahalessa.com", "email": "mailto:info@SharifahAlEssa.com", "sameAs": ["https://www.linkedin.com/in/sharifah-alessa-89a3b5127", "https://substack.com/@sharifahalessa", "https://www.LJS1.com"]}</script>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: a host's private library, polished and calm
+   IDEA: the portfolio is the library; each bookcase bay is a section with a brass plaque, each book an event
+   PICTURE: her real library wall, full screen, with engraved plaques on the shelves
+   COLOUR and TYPE: leather, brass and ivory with burgundy; Old Standard TT (classic newspaper) + Libre Caslon
+   LAYOUT: photo scene, a shelf drawer that rises from the bottom, a book that opens into a card */
+:root{--hh:0px;--ink:#1A1416;--ivory:#FAF7F2;--wine:#6B1A2E;--blush:#F4E4E6;--brass:#C9A44C;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#15100D;color:var(--ivory);font:16px/1.6 'Libre Caslon Text',Georgia,serif;user-select:none;-webkit-user-select:none}
+#view{position:fixed;top:var(--hh);left:0;right:0;bottom:0;overflow:hidden;cursor:grab;touch-action:none;perspective:1400px}
+#tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+#stage.anim{transition:transform .9s var(--ease)}
+.arrow{display:none;position:fixed;top:50%;z-index:3;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:1px solid rgba(250,247,242,.6);background:rgba(20,16,18,.45);color:var(--ivory);font-size:26px;line-height:1;cursor:pointer;backdrop-filter:blur(4px)}
+.arrow:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+#prev{left:10px}#next{right:10px}
+body.portrait .arrow{display:block}
+body.open .arrow{display:none}
+body.portrait .mail{font-size:0;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+body.portrait .hint{bottom:14px;right:50%;transform:translateX(50%);font-size:14px;padding:8px 14px 7px;width:max-content}
+body.portrait header{bottom:84px}
+body.portrait #music{bottom:76px}
+body.portrait #music svg{width:72px;height:72px}
+#gramSpot{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%}
+#gramSpot:hover,#gramSpot:focus-visible{background:radial-gradient(closest-side,rgba(255,214,140,.22),rgba(255,214,140,0));outline:none}
+#gramSpot .tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:rgba(20,14,10,.85);color:#F3E2B0;font:italic 15px/1.2 'Libre Caslon Text',Georgia,serif;padding:6px 12px;border:1px solid #8A6B3A;opacity:0;transition:opacity .3s}
+#gramSpot:hover .tip,#gramSpot:focus-visible .tip{opacity:1}
+#anthemCard{position:fixed;left:max(3.2vw,16px);bottom:22px;z-index:4;background:linear-gradient(180deg,#F3E8CF,#E6D6B2);color:#3A2A14;border:1px solid #8A6B3A;box-shadow:0 0 0 3px #F3E8CF,0 0 0 4px #8A6B3A,0 12px 28px rgba(0,0,0,.5);padding:12px 22px 10px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}
+#anthemCard.show{opacity:1;transform:none;pointer-events:auto}
+#anthemCard .yt{display:none;margin-top:8px;color:#6B1A2E;font:600 14px/1.2 'Libre Caslon Text',Georgia,serif}
+#anthemCard.noaudio .yt{display:inline-block}
+#anthemCard.noaudio .k{visibility:hidden}
+#anthemCard p{margin:0}#anthemCard .k{font:700 10px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6B3A;margin-bottom:6px}
+#anthemCard .t{font:400 18px/1.25 'Libre Caslon Text',Georgia,serif}#anthemCard .s{font:italic 15px/1.3 'Libre Caslon Text',Georgia,serif;color:#6B1A2E}
+body.open #anthemCard{opacity:0}
+.sun{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(115deg,rgba(255,236,190,0) 35%,rgba(255,232,180,.08) 52%,rgba(255,236,190,0) 62%),linear-gradient(115deg,rgba(255,236,190,0) 58%,rgba(255,228,170,.06) 70%,rgba(255,236,190,0) 78%);animation:beam 14s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.65;transform:translateX(-14px)}to{opacity:1;transform:translateX(14px)}}
+.dust{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,240,205,.9);box-shadow:0 0 6px rgba(255,230,180,.9);pointer-events:none;animation:float linear infinite}
+@keyframes float{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}85%{opacity:.85}100%{transform:translate(-60px,-120px);opacity:0}}
+.glint{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,1) 0,rgba(255,244,200,.9) 12%,rgba(255,230,150,0) 45%);animation:glint 3.2s ease-in-out infinite;opacity:0}
+.glint::before,.glint::after{content:'';position:absolute;left:50%;top:50%;width:30px;height:2px;margin:-1px 0 0 -15px;background:linear-gradient(90deg,transparent,#fff,transparent)}
+.glint::after{transform:rotate(90deg)}
+@keyframes glint{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}80%{opacity:1;transform:scale(1) rotate(25deg)}90%{opacity:.4;transform:scale(.7) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.sun,.dust,.glint{animation:none}.dust,.glint{display:none}}
+.vignette{position:fixed;top:var(--hh);left:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at 60% 40%,rgba(0,0,0,0) 55%,rgba(20,12,6,.28) 100%)}
+#view.drag{cursor:grabbing}
+#stage{position:absolute;top:0;left:0;transform-origin:0 0}
+#stage>img{display:block;width:100%;height:100%;pointer-events:none}
+#stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#15100D 0,rgba(21,16,13,0) 5%,rgba(21,16,13,0) 88%,#15100D 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .6s}
+#gl.on{opacity:1}
+.shade{position:fixed;top:var(--hh);left:0;right:0;bottom:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,16,18,.25),rgba(20,16,18,0) 12%,rgba(20,16,18,0) 70%,rgba(20,16,18,.55))}
+header{position:fixed;left:max(3.2vw,16px);bottom:26px;z-index:3;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:calc(100vw - 32px)}
+
+header>*{pointer-events:auto}
+.name{font:400 clamp(22px,2.1vw,30px)/1 'Libre Caslon Text',Georgia,serif;margin:0;color:var(--ivory);letter-spacing:.01em;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.name i{color:var(--blush)}
+.roles{margin:0;font:400 11px/1.4 'Libre Caslon Text',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:#E9D9B8;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.mail{color:var(--ivory);text-decoration:none;font-weight:600;border:1.5px solid var(--ivory);border-radius:999px;padding:10px 18px;font-size:14px;white-space:nowrap;background:rgba(20,16,18,.35)}
+.mail:hover{background:var(--ivory);color:var(--wine)}
+.hint{position:fixed;left:auto;right:max(3.2vw,16px);bottom:22px;transform:none;max-width:calc(100vw - 32px);text-align:center;font:italic 15px/1.35 'Libre Caslon Text',Georgia,serif;letter-spacing:.02em;color:#3A2A14;background:linear-gradient(180deg,#F3E8CF,#E6D6B2);padding:9px 26px 8px;border:1px solid #8A6B3A;box-shadow:0 0 0 3px #F3E8CF,0 0 0 4px #8A6B3A,0 10px 24px rgba(0,0,0,.45);pointer-events:none;transition:opacity .4s;z-index:2}
+.hint::before,.hint::after{content:'❦';font-style:normal;color:#8A6B3A;margin:0 10px}
+body.open .hint{opacity:0}
+.bay{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;border-radius:4px;transition:background .3s,box-shadow .3s}
+.bay:hover,.bay:focus-visible,.bay.on{background:rgba(201,164,76,.12);box-shadow:inset 0 0 0 3px rgba(201,164,76,.65);outline:none}
+.plaque{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:calc(100% - 10px);padding:8px 12px 7px;border-radius:2px;
+ background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(175deg,#F6E3A6 0%,#D7B45E 22%,#B38A34 48%,#D9B964 70%,#8E6A25 100%);
+ border:1px solid #6B4F1A;box-shadow:0 1px 0 rgba(255,240,200,.5) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 0 0 2px rgba(120,88,30,.55),0 3px 2px rgba(0,0,0,.55),0 8px 14px rgba(0,0,0,.35);
+ color:#3B2A0A;font:700 15px/1.1 'Libre Caslon Text',Georgia,serif;letter-spacing:.03em;text-transform:uppercase;text-align:center;white-space:nowrap;
+ text-shadow:0 1px 0 rgba(255,236,180,.75),0 -1px 0 rgba(60,40,5,.45)}
+.plaque::before,.plaque::after{content:"";position:absolute;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3C4,#B08A3A 55%,#5A4012);box-shadow:0 0 0 .5px rgba(0,0,0,.5)}
+.plaque::before{left:4px}.plaque::after{right:4px}
+.plaque.two{padding:4px 10px 5px;line-height:1}
+.plaque.two small{display:block;font-size:10px;letter-spacing:.12em;margin-bottom:2px}
+.plaque.two span{display:block}
+.plaque.flat{top:auto;bottom:10px;width:120px;padding:6px 12px 5px;font-size:13px;transform:translateX(-50%) perspective(260px) rotateX(22deg) rotate(-1.5deg);box-shadow:0 1px 0 #6E5220,0 2px 3px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+/* shelf drawer */
+#drawer{position:fixed;left:0;right:0;bottom:0;z-index:4;background:linear-gradient(180deg,#2A1D17,#1A1210);border-top:6px solid #3B2A20;box-shadow:0 -24px 60px rgba(0,0,0,.55);padding:22px max(4vw,18px) 0;transform:translateY(105%);transition:transform .6s var(--ease)}
+body.open #drawer{transform:none}
+.dhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.dplaque{display:inline-block;position:relative;padding:9px 30px 8px;border-radius:2px;border:1px solid #6B4F1A;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,.05) 1px 2px),linear-gradient(175deg,#F6E3A6 0%,#D7B45E 22%,#B38A34 48%,#D9B964 70%,#8E6A25 100%);color:#3B2A0A;text-shadow:0 1px 0 rgba(255,236,180,.75),0 -1px 0 rgba(60,40,5,.45);font:700 20px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 2px 0 #6E5220}
+.dnote{margin:0;color:#D8C9B8;font-size:15px;max-width:52ch}
+.x{width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#D8C9B8;font-size:26px;cursor:pointer}
+.x:hover{background:rgba(255,255,255,.08);color:#fff}
+.x:focus-visible,.spine:focus-visible,.cta:focus-visible,.mail:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.grp{display:flex;flex-direction:column;align-items:flex-start;gap:8px;flex:none;padding-right:18px;margin-right:6px;border-right:1px dashed rgba(216,201,184,.25)}
+.grp:last-child{border-right:0}
+.grp .tag{font:700 11px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.08em;text-transform:uppercase;color:#3B2A0A;padding:6px 10px 5px;border:1px solid #6B4F1A;background:linear-gradient(175deg,#F6E3A6,#C9A44C 50%,#9C7A2E);text-shadow:0 1px 0 rgba(255,236,180,.7);white-space:nowrap}
+.grp .spines{display:flex;align-items:flex-end;gap:6px}
+.spine.ghost{background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px);border:1px dashed rgba(216,201,184,.35);color:rgba(216,201,184,.6);cursor:default;box-shadow:none}
+.spine.ghost:hover{transform:rotate(180deg)}
+#music{position:fixed;left:max(2vw,10px);bottom:12px;z-index:3;border:0;background:transparent;padding:0;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(0,0,0,.55));transition:transform .3s var(--ease)}
+#music:hover{transform:translateY(-3px) scale(1.04)}
+#music:focus-visible{outline:3px solid var(--brass);outline-offset:4px;border-radius:8px}
+#music .disc{transform-origin:56px 76px}
+#music[aria-pressed=true] .disc{animation:spin 1.2s linear infinite}
+@keyframes spin{50%{opacity:.85}}
+#music .notes{position:absolute;right:-4px;top:-8px;width:40px;height:60px;pointer-events:none}
+#music .notes i{position:absolute;font-style:normal;color:#F3E2B0;font-size:18px;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+#music[aria-pressed=true] .notes i{animation:note 3s ease-in infinite}
+#music .notes i:nth-child(2){left:14px;animation-delay:1s!important}
+#music .notes i:nth-child(3){left:26px;animation-delay:2s!important}
+@keyframes note{0%{opacity:0;transform:translateY(20px)}20%{opacity:1}100%{opacity:0;transform:translateY(-30px) rotate(12deg)}}
+body.open #music{opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#music .disc,#music .notes i{animation:none!important}}
+.card{align-self:center;margin:auto;background:linear-gradient(180deg,#F3E8CF,#E6D6B2);color:#3A2A14;padding:26px 34px;border:1px solid #8A6B3A;box-shadow:0 0 0 4px #F3E8CF,0 0 0 5px #8A6B3A;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.card .addr{margin:0;font-size:40px;line-height:1;color:#6B1A2E}
+.card .li{color:#6B1A2E;font-weight:600}
+.card.bio{flex-direction:row;align-items:stretch;text-align:left;max-width:860px;gap:24px;padding:20px 24px}
+.card.bio img{width:240px;flex:none;object-fit:cover;border:1px solid #8A6B3A}
+.card.bio p{margin:0 0 10px;font-size:15px;line-height:1.55}
+@media(max-width:640px){.card.bio{flex-direction:column}.card.bio img{width:100%;height:160px}}
+.shelf{max-width:1240px;margin:16px auto 0;display:flex;align-items:flex-end;gap:6px;padding-top:6px;min-height:250px;padding:0 4px;overflow-x:auto;border-bottom:14px solid #4A3527;box-shadow:0 10px 0 -2px #2A1D17}
+.spine{flex:none;width:58px;border:0;border-radius:3px 3px 0 0;cursor:pointer;position:relative;padding:14px 0 10px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);color:#F3E2B0;font:400 15px/1.1 'Libre Caslon Text',Georgia,serif;letter-spacing:.07em;text-transform:uppercase;font-weight:700;box-shadow:inset 4px 0 0 rgba(255,255,255,.12),inset -6px 0 10px rgba(0,0,0,.35);transition:transform .35s var(--ease),filter .3s}
+.spine::before,.spine::after{content:"";position:absolute;left:6px;right:6px;height:2px;background:rgba(243,226,176,.7)}
+.spine::before{top:8px}.spine::after{bottom:8px}
+.spine:hover,.spine:focus-visible{transform:rotate(180deg) translateY(12px)}
+.spine span{max-height:200px;overflow:hidden;text-overflow:ellipsis}
+/* open book card */
+#book{position:fixed;z-index:6;left:50%;top:50%;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;transform:translate(-50%,-50%);background:var(--ivory);color:var(--ink);border-radius:8px;display:none;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);box-shadow:0 40px 80px -20px rgba(0,0,0,.7);user-select:text;-webkit-user-select:text}
+#book.show{display:grid}
+#veil{position:fixed;inset:0;z-index:5;background:rgba(10,8,9,.55);display:none}
+#veil.show{display:block}
+.pic{min-height:320px;background:#EDE3D6;display:flex;align-items:center;justify-content:center;color:#8A7A6E;font-size:14px;text-align:center;padding:20px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.has{padding:0}
+.pic.cloth{background:linear-gradient(160deg,#6B1A2E,#3E0F1B);color:#F3E2B0;font:700 22px/1.25 'Libre Caslon Text',Georgia,serif;letter-spacing:.06em;text-transform:uppercase;padding:30px;box-shadow:inset 0 0 0 10px rgba(201,164,76,.35)}
+.txt{padding:30px 28px 26px;position:relative}
+.txt .k{margin:0;font-size:13px;color:#6E5258;letter-spacing:.06em;text-transform:uppercase}
+.txt h2{font:400 38px/1.08 'Libre Caslon Text',Georgia,serif;margin:6px 0 10px;text-wrap:balance}
+.txt p{margin:0 0 10px;color:#3B3235}
+.txt .y{color:var(--wine);font-weight:600}
+.cta{display:inline-block;margin-top:8px;background:var(--wine);color:var(--ivory);text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px}
+.cta:hover{background:#4A1020}
+#bclose{position:absolute;top:8px;right:8px;color:#6E5258}
+#bclose:hover{background:var(--blush);color:var(--wine)}
+@media(max-width:640px){#book{grid-template-columns:minmax(0,1fr)}.pic{min-height:220px}.txt h2{font-size:30px}.shelf{min-height:210px}.spine{width:50px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#drawer,.spine,.bay{transition:none}}
+
+.bay:hover,.bay:focus-visible,.bay.on{background:rgba(255,240,214,.04);box-shadow:inset 0 0 0 1px rgba(217,201,168,.28)}
+.plaque{background:none;border:0;border-radius:0;box-shadow:none;padding:6px 6px 5px;color:rgba(222,207,178,.86);
+ font:600 13px/1.15 'Libre Caslon Text',Georgia,serif;letter-spacing:.2em;text-transform:uppercase;
+ text-shadow:0 -1px 0 rgba(0,0,0,.9),0 1px 0 rgba(255,232,196,.14),0 0 12px rgba(0,0,0,.85);transition:color .3s}
+.plaque::before,.plaque::after{display:none}
+.plaque.wrap{white-space:normal;font-size:11px;line-height:1.3}
+.plaque.flat{box-shadow:none}
+.bay:hover .plaque,.bay:focus-visible .plaque,.bay.on .plaque{color:#f3e7cc}
+.dplaque{background:none;border:0;box-shadow:none;padding:0;color:#e2d3b4;font-weight:600;letter-spacing:.2em;text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,232,196,.12)}
+.grp .tag{background:none;border:0;border-bottom:1px solid rgba(222,207,178,.35);padding:4px 2px 5px;color:#ded0b2;text-shadow:0 -1px 0 rgba(0,0,0,.85);letter-spacing:.14em}
+.txt p.st{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.txt .bv{width:100%;margin:6px 0 10px;border-radius:4px;background:#000}
+.txt .ylink{color:var(--wine);font-weight:600}
+#stage::after{background:linear-gradient(180deg,rgba(21,16,13,0) 90%,#15100D 100%)}
+.plaque{top:3px;width:max-content!important;max-width:none;font-size:9.5px!important;letter-spacing:.16em;color:rgba(236,224,200,.82);text-shadow:0 1px 2px rgba(0,0,0,.9)}
+.bay:hover .plaque,.bay:focus-visible .plaque,.bay.on .plaque{color:#fff6e4}
+.bay.wall .plaque{top:4px;color:#3b2a1d;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.bay.wall:hover .plaque,.bay.wall:focus-visible .plaque,.bay.wall.on .plaque{color:#6B1A2E}
+.bay.wall:hover,.bay.wall:focus-visible,.bay.wall.on{background:rgba(107,26,46,.04);box-shadow:inset 0 0 0 1px rgba(107,26,46,.25)}
+.txt .ytb{position:relative;padding-top:56.25%;margin:8px 0 10px}.txt .ytb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:4px;background:#000}
+.cta.mail{text-transform:none!important;font:500 19px/1.3 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.01em!important;padding:13px 22px!important}
+/* shelf names: clear, engraved-gilt capitals on the dark top board */
+.bay .plaque{top:2px;font:600 13px/1.2 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.15em!important;color:#EFDDB2!important;
+ text-shadow:0 1px 0 rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.8)!important;padding:3px 4px!important}
+.bay:hover .plaque,.bay:focus-visible .plaque,.bay.on .plaque{color:#FFF4DA!important}
+/* the awards plaque: a small walnut plaque on the wall, turned to the wall's angle */
+.bay.wall .plaque{top:2px!important;padding:6px 16px 5px!important;font:600 11px/1.2 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.26em!important;
+ color:#EAD8AF!important;text-shadow:0 -1px 0 rgba(0,0,0,.7)!important;border-radius:2px!important;
+ background:linear-gradient(180deg,#4a301e,#2b1a0f)!important;border:1px solid rgba(160,128,80,.65)!important;
+ box-shadow:0 4px 8px rgba(40,25,10,.35),0 1px 2px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,235,200,.12)!important;
+ transform:translateX(-50%) perspective(260px) rotateY(34deg) rotateZ(-1.5deg) skewY(-2deg)!important;transform-origin:50% 50%}
+.bay.wall .plaque::before,.bay.wall .plaque::after{display:block!important;content:"";position:absolute;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:#8c7044;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.5)}
+.bay.wall .plaque::before{left:5px}.bay.wall .plaque::after{right:5px}
+.bay.wall:hover .plaque,.bay.wall:focus-visible .plaque,.bay.wall.on .plaque{color:#FFF1D2!important}
+/* contact: the back of a vintage airmail envelope with a wax seal */
+.card.env{position:relative;flex:none;width:min(400px,calc(100vw - 56px));margin:auto;padding:84px 22px 24px;gap:12px;
+ background:#EFE3C6 radial-gradient(120% 90% at 30% 20%,rgba(255,250,235,.55),rgba(255,250,235,0) 60%);color:#3A2A14;
+ border:7px solid transparent;border-image:repeating-linear-gradient(-45deg,#9C2B2E 0 9px,#EFE3C6 9px 14px,#23395B 14px 23px,#EFE3C6 23px 28px) 7;
+ box-shadow:0 18px 40px -14px rgba(0,0,0,.7),inset 0 0 36px rgba(122,86,40,.22);border-radius:0;overflow:hidden}
+.card.env::before{content:"";position:absolute;left:0;right:0;top:0;height:72px;background:linear-gradient(180deg,#E4D3AE,#D9C599);clip-path:polygon(0 0,100% 0,50% 100%)}
+.card.env::after{content:"";position:absolute;left:0;right:0;top:0;height:73px;background:rgba(90,60,25,.25);clip-path:polygon(0 0,1px 0,50% calc(100% - 1px),calc(100% - 1px) 0,100% 0,50% 100%)}
+.card.env .seal{position:absolute;z-index:1;left:50%;top:48px;transform:translateX(-50%) rotate(-8deg);width:48px;height:48px;border-radius:50% 46% 52% 48%;
+ background:radial-gradient(circle at 36% 30%,#B23B46,#7A1D2F 55%,#4E0F1D);color:#F2D9C6;font:600 14px/48px 'Libre Caslon Text',Georgia,serif;letter-spacing:.04em;text-align:center;
+ box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 4px rgba(0,0,0,.14),inset 0 0 0 5px rgba(255,210,190,.12);text-shadow:0 -1px 0 rgba(0,0,0,.4)}
+.card.env .to{position:relative;margin:4px 0 0;font:italic 16px/1.2 'Libre Caslon Text',Georgia,serif;color:#6A5236}
+.card.env .cta.mail{position:relative;margin:0;background:none!important;color:#2E2014!important;padding:2px 0 6px!important;border-radius:0;border-bottom:1px solid rgba(107,26,46,.35);
+ font:600 18px/1.3 'Libre Caslon Text',Georgia,serif!important;letter-spacing:0!important;overflow-wrap:anywhere;max-width:100%}
+.card.env .cta.mail:hover{color:#6B1A2E!important}
+.card.env .links{position:relative;margin:2px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.card.env .li{font:600 12.5px/1.4 'Libre Caslon Text',Georgia,serif;letter-spacing:.12em;color:#6B1A2E;text-decoration:none;border-bottom:1px solid rgba(107,26,46,.25)}
+@media(max-width:420px){.card.env{padding:76px 16px 20px}.card.env .cta.mail{font-size:16.5px!important}.card.env .li{font-size:12px}}
+.bay.wall .plaque{opacity:0;transition:opacity 1.2s ease}
+.bay.wall:hover .plaque,.bay.wall:focus-visible .plaque,.bay.wall.on .plaque,.bay.wall.found .plaque{opacity:1}
+.bay.wall{box-shadow:none!important;background:transparent!important}
+.bay.wall::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease;background:radial-gradient(60% 55% at 50% 48%,rgba(255,236,200,.22),rgba(255,236,200,0))}
+.bay.wall:hover::before,.bay.wall:focus-visible::before,.bay.wall.on::before{opacity:1}
+.bay.wall.found::before{animation:wallglow 3.2s ease 1}
+@keyframes wallglow{0%{opacity:0}35%{opacity:1}100%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.bay.wall.found::before{animation:none;opacity:.35}}
+/* ===== COHESION: one editorial family (Libre Caslon), paper, ink, wine and brass ===== */
+html,body{font-family:'Libre Caslon Text',Georgia,serif}
+body.portrait .mail{font-size:inherit;width:auto;height:auto;display:inline-block}
+body.portrait .mail::before,.mail::before{content:none!important;display:none!important}
+#music .notes{display:none}
+.arrow{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(36,24,15,.78);border:1px solid #8A6B3A;box-shadow:0 0 0 3px rgba(36,24,15,.78),0 0 0 4px rgba(138,107,58,.6);color:#EFDDB2;font:400 30px/44px 'Libre Caslon Text',Georgia,serif;padding:0}
+.x{font:400 30px/1 'Libre Caslon Text',Georgia,serif;color:#CBB48A;border-radius:0}
+.hint{font:italic 15px/1.35 'Libre Caslon Text',Georgia,serif}
+/* labels: letter-spaced capitals, like a newspaper section head */
+.bay .plaque{font:700 12px/1.2 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.22em!important}
+.bay.wall .plaque{font:700 10.5px/1.2 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.3em!important}
+.dplaque{font:700 17px/1 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.26em;text-transform:uppercase;padding-bottom:6px!important;border-bottom:1px solid rgba(226,211,180,.45)!important}
+.dnote{font:italic 15px/1.45 'Libre Caslon Text',Georgia,serif;color:#D8C9B8}
+.grp .tag{font:700 10.5px/1 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.24em!important}
+.spine{font:700 12px/1.1 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.14em!important}
+/* the open book: an aged magazine page */
+#book{background:linear-gradient(180deg,#F7F0E1,#EFE4CC);color:#2A1F14;border-radius:2px;box-shadow:0 0 0 1px #8A6B3A,0 0 0 5px #F3E8CF,0 0 0 6px #8A6B3A,0 40px 80px -20px rgba(0,0,0,.75)}
+.pic{background:#E6D6B2;color:#6A5236;font:italic 15px/1.4 'Libre Caslon Text',Georgia,serif}
+.pic.cloth{font:400 24px/1.25 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;letter-spacing:.04em;text-transform:none}
+.txt{padding:30px 30px 28px}
+.txt .k{display:inline-block;font:700 10.5px/1.2 'Libre Caslon Text',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8A6B3A;padding:0 0 7px;border-bottom:1px solid rgba(138,107,58,.55)}
+.txt h2{font:400 36px/1.08 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;color:#1F1710;margin:12px 0 12px;padding-bottom:12px;border-bottom:3px double rgba(138,107,58,.55)}
+.txt p,.txt p.st{font:400 15.5px/1.65 'Libre Caslon Text',Georgia,serif;color:#3A2E22}
+.txt .y{font-style:italic;font-weight:400;color:#6B1A2E}
+.txt .ylink{font-style:italic;font-weight:400;color:#6B1A2E;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#bclose{color:#8A6B3A}#bclose:hover{background:transparent;color:#6B1A2E}
+@media(max-width:640px){.txt h2{font-size:29px}}
+/* buttons: a printed label, not an app button */
+.cta{border-radius:0;background:#6B1A2E;color:#F3E8CF;font:700 11px/1.2 'Libre Caslon Text',Georgia,serif;letter-spacing:.22em;text-transform:uppercase;padding:13px 22px;box-shadow:inset 0 0 0 1px rgba(243,232,207,.35),inset 0 0 0 4px #6B1A2E,inset 0 0 0 5px rgba(201,164,76,.5)}
+.cta:hover{background:#4A1020;box-shadow:inset 0 0 0 1px rgba(243,232,207,.35),inset 0 0 0 4px #4A1020,inset 0 0 0 5px rgba(201,164,76,.5)}
+/* paper cards (bio, envelope) */
+.card{font-family:'Libre Caslon Text',Georgia,serif;border-radius:0}
+.card.bio p{font:400 15px/1.6 'Libre Caslon Text',Georgia,serif;color:#3A2E22}
+.card.env .seal{font:400 15px/48px 'Libre Caslon Display','Libre Caslon Text',Georgia,serif!important;letter-spacing:.06em}
+.card.env .to{font:italic 17px/1.2 'Libre Caslon Text',Georgia,serif}
+.card.env .cta.mail,body.portrait .card.env .cta.mail{display:inline-block!important;width:auto!important;height:auto!important;font:400 18px/1.3 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#2A1F14!important;box-shadow:none!important;background:none!important}
+.card.env .li{font:700 10.5px/1.4 'Libre Caslon Text',Georgia,serif;letter-spacing:.22em;text-transform:uppercase}
+.card.env{padding:116px 22px 26px!important;gap:16px!important}
+.card.env .seal{top:46px!important;width:44px!important;height:44px!important}
+.card.env .seal::after{content:'';position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(255,205,190,.28);box-shadow:inset 0 0 0 4px rgba(0,0,0,.08)}
+@media(max-width:420px){.card.env{padding:108px 16px 22px!important}}
+/* a plain aged envelope: cream laid paper, flap, side folds, foxing, worn edges */
+.card.env{border:0!important;border-image:none!important;border-radius:2px!important;padding:104px 26px 30px!important;
+ background:
+  radial-gradient(14px 10px at 12% 78%,rgba(150,104,50,.18),rgba(150,104,50,0)),
+  radial-gradient(9px 7px at 86% 64%,rgba(150,104,50,.16),rgba(150,104,50,0)),
+  radial-gradient(22px 16px at 74% 90%,rgba(150,104,50,.12),rgba(150,104,50,0)),
+  radial-gradient(6px 5px at 30% 58%,rgba(140,96,44,.2),rgba(140,96,44,0)),
+  linear-gradient(to top right,rgba(0,0,0,0) calc(50% - 1px),rgba(110,80,40,.14) 50%,rgba(0,0,0,0) calc(50% + 1px)) left bottom/50% 62% no-repeat,
+  linear-gradient(to top left,rgba(0,0,0,0) calc(50% - 1px),rgba(110,80,40,.14) 50%,rgba(0,0,0,0) calc(50% + 1px)) right bottom/50% 62% no-repeat,
+  repeating-linear-gradient(0deg,rgba(120,90,50,.025) 0 1px,rgba(0,0,0,0) 1px 3px),
+  radial-gradient(130% 100% at 50% 40%,#EFE4CB 0%,#E7D9BA 62%,#D9C7A1 100%)!important;
+ box-shadow:0 1px 0 rgba(255,250,236,.5) inset,0 0 0 1px rgba(120,90,50,.28),inset 0 0 28px rgba(120,84,36,.28),0 16px 34px -14px rgba(0,0,0,.7)!important}
+.card.env::before{height:84px!important;background:linear-gradient(180deg,#E5D6B4,#DCCAA3)!important;clip-path:polygon(0 0,100% 0,52% 100%,48% 100%)!important;filter:drop-shadow(0 2px 2px rgba(80,55,25,.25))}
+.card.env::after{height:85px!important;background:rgba(100,72,36,.22)!important;clip-path:polygon(0 0,1px 0,48% calc(100% - 1px),52% calc(100% - 1px),calc(100% - 1px) 0,100% 0,52% 100%,48% 100%)!important}
+.card.env .seal{display:none!important}
+.card.env .cta.mail,body.portrait .card.env .cta.mail{font:italic 400 19px/1.3 'Libre Caslon Text',Georgia,serif!important;color:#2B2015!important;border-bottom:1px solid rgba(70,50,25,.35)!important;padding:2px 2px 7px!important}
+.card.env .li{color:#5A3E22!important;border-bottom-color:rgba(90,62,34,.3)!important}
+.card.env .li:hover{color:#2B2015!important}
+@media(max-width:420px){.card.env{padding:96px 18px 26px!important}.card.env .cta.mail,body.portrait .card.env .cta.mail{font-size:17px!important}}
+
+.card.env{cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s}
+.card.env:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 24px 46px -14px rgba(0,0,0,.75),inset 0 0 36px rgba(122,86,40,.22)}
+.card.env .li:hover{color:#2A1F14;border-bottom-color:#2A1F14}
+@media(max-width:420px){.card.env .cta.mail,body.portrait .card.env .cta.mail{font-size:16.5px!important}}
+/* ===== RESTRAINT: a real photographed ivory envelope, cut out, ink address, one quiet line ===== */
+.card.env,.card.env:hover{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:22px!important;transform:none!important;cursor:default}
+.card.env::before,.card.env::after{content:none!important;display:none!important}
+.card.env .cta.mail,body.portrait .card.env .cta.mail{display:flex!important;align-items:flex-end;justify-content:center;box-sizing:border-box;width:100%!important;max-width:340px;height:auto!important;aspect-ratio:1/1;margin:0 auto!important;padding:0 6% 17%!important;background:transparent url(img/envelope.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:3px!important;box-shadow:0 26px 44px -20px rgba(0,0,0,.85),0 3px 8px rgba(0,0,0,.35)!important;font:italic 400 19px/1.2 'Libre Caslon Text',Georgia,serif!important;color:rgba(46,30,16,.92)!important;letter-spacing:.01em!important;text-transform:none!important;text-decoration:none!important;transition:transform .45s ease,box-shadow .45s ease}
+.card.env .cta.mail:hover,.card.env .cta.mail:focus-visible{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 30px 50px -18px rgba(0,0,0,.85),0 2px 5px rgba(0,0,0,.35)!important}
+.card.env .links{gap:0!important;margin:0!important;border:0!important}
+.card.env .li,.card.env .li:hover{border:0!important;text-decoration:none!important;padding:0!important;font:400 11px/1.8 'Libre Caslon Text',Georgia,serif!important;letter-spacing:.3em!important;text-transform:uppercase;color:#CDBB96!important}
+.card.env .li:hover,.card.env .li:focus-visible{color:#F3E6C8!important}
+.card.env .li+.li::before{content:'·';display:inline-block;margin:0 .85em 0 .55em;letter-spacing:0;color:rgba(205,187,150,.55)}
+@media(max-width:420px){.card.env .cta.mail,body.portrait .card.env .cta.mail{font-size:17px!important;max-width:300px}.card.env .li,.card.env .li:hover{font-size:10px!important;letter-spacing:.24em!important}}
+/* fewer lines across the page */
+.dplaque{border-bottom:0!important;padding-bottom:0!important}
+.grp{border-right:0!important}
+.grp .tag{border-bottom:0!important}
+.txt .k{border-bottom:0!important;padding-bottom:0!important}
+.txt h2{border-bottom:0!important;padding-bottom:0!important}
+.txt p:not(.st)+p.st{border-top:0!important}
+
+#anthemCard .k{font:700 10px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.24em}
+#anthemCard .t{font:400 19px/1.25 'Libre Caslon Display','Libre Caslon Text',Georgia,serif}
+#anthemCard .s,#gramSpot .tip{font:italic 15px/1.3 'Libre Caslon Text',Georgia,serif}
+#anthemCard .yt{font:700 11px/1.2 'Libre Caslon Text',Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+
+
+.bay:hover,.bay:focus-visible,.bay.on{background:rgba(255,244,224,.06);box-shadow:inset 0 0 0 1px rgba(255,236,206,.45)}
+.spine{color:#E8D9B5;background-image:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.13) 16%,rgba(255,255,255,.05) 34%,rgba(0,0,0,.06) 62%,rgba(0,0,0,.45)),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,rgba(0,0,0,.035) 1px 3px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),2px 0 3px rgba(0,0,0,.35);border-radius:2px 2px 0 0;font-size:13px}
+.spine::before,.spine::after{height:7px;left:0;right:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(255,255,255,.16) 45%,rgba(0,0,0,.38))}
+/* editorial finish */
+.bay.frame .fr{border-width:5px;gap:4px;padding:5px}
+.bay.frame .fr b{font-size:13.5px}
+.bay.frame .fr small{font-size:6px;letter-spacing:.14em}
+.hint{background:rgba(18,13,10,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F1E7D6;border:1px solid rgba(241,231,214,.22);box-shadow:0 8px 24px rgba(0,0,0,.28);border-radius:999px;font:italic 15px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.02em;padding:10px 22px 9px}
+.hint::before,.hint::after{content:none}
+.pic.cloth{background:linear-gradient(160deg,#5E1727,#3A0E19);color:#EFE3CC;font:600 20px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.12em;box-shadow:inset 0 0 0 12px rgba(239,227,204,.08)}
+#book{border-radius:4px;box-shadow:0 40px 90px -24px rgba(0,0,0,.75)}
+.txt{padding:34px 34px 30px}
+.txt .k{font:600 11px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.2em;color:#7A5E64}
+.txt h2{font-size:clamp(28px,3.4vw,36px);line-height:1.12;margin:10px 0 12px}
+.txt p{font-size:15.5px;line-height:1.6}
+.txt .y{font:600 12px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.18em;margin:2px 0 16px}
+.txt p.st{max-width:62ch;color:#2E2629}
+.txt p:not(.st)+p.st{padding-top:14px;border-top:1px solid rgba(107,26,46,.14)}
+.cta{border-radius:2px;padding:12px 24px;font:600 12px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+.dhead{padding-bottom:6px}
+.dplaque{font-size:18px}
+.dnote:empty{display:none}
+.grp .tag{font:600 10.5px/1 'Libre Caslon Text',Georgia,serif}
+@media(max-width:640px){.txt{padding:24px 22px 26px}.txt h2{font-size:27px}.pic{min-height:200px;max-height:42vh}.pic img{max-height:42vh}#book{width:calc(100vw - 20px);max-height:calc(100vh - 24px)}}
+.spine.lt::before,.spine.lt::after{background:rgba(190,47,37,.55)}
+.bay.frame{border-radius:2px}
+.bay.frame .fr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;text-align:center;
+ background:linear-gradient(180deg,#FBF7EF,#F1E8D8);border:7px solid #3c2719;box-shadow:inset 0 0 0 1px #9b7d4f,0 0 0 1px #1a110a,0 12px 20px rgba(0,0,0,.55);transform:perspective(500px) rotateX(5deg);color:#2a1f18}
+.bay.frame .fr b{font:400 19px/1.05 'Libre Caslon Text',Georgia,serif}
+.bay.frame .fr small{font:600 8px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.16em;text-transform:uppercase;color:#6B1A2E}
+.bay.frame:hover,.bay.frame:focus-visible,.bay.frame.on{background:transparent;box-shadow:0 0 0 2px rgba(214,193,154,.6)}
+</style>
+<style>.spine.ghost{background:none!important;border:0!important}#acts{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(3.2vw,16px);z-index:6;display:flex;align-items:center;gap:10px;padding:8px 16px 7px;border-radius:999px;background:rgba(18,13,10,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:400 13px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;transition:opacity .4s ease}#acts a{color:#CDBB96;text-decoration:none}#acts a:hover,#acts a:focus-visible{color:#F1E7D6}#acts span{color:rgba(205,187,150,.55)}body.open #acts{opacity:0;pointer-events:none}</style>
+<style>
+#drawer{display:none!important}
+.vol{position:absolute;z-index:2;margin:0;padding:0;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:.7px;
+ background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.16) 28%,rgba(0,0,0,.1) 58%,rgba(0,0,0,.5));box-shadow:inset 0 0 0 .3px rgba(0,0,0,.55);
+ transition:transform .4s ease,filter .4s ease,box-shadow .4s ease;-webkit-tap-highlight-color:transparent}
+.vol::before,.vol::after{content:"";position:absolute;left:14%;right:14%;height:.45px;background:rgba(226,196,128,.8);box-shadow:0 .9px 0 rgba(226,196,128,.55)}
+.vol::before{top:8%}.vol::after{bottom:10%}
+.vol .ti{writing-mode:vertical-rl;max-height:74%;font-weight:600;line-height:1.12;font-family:'Libre Caslon Text',Georgia,serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:#E9CD8A;text-shadow:0 .25px .25px rgba(0,0,0,.95),0 0 .8px rgba(0,0,0,.6);overflow:hidden}
+.vol:hover,.vol:focus-visible,.vol.lit:focus-visible{transform:translateY(-1.4px);filter:brightness(1.18);outline:none;box-shadow:inset 0 0 0 .3px rgba(0,0,0,.55),0 1.6px 2px rgba(0,0,0,.6)}
+.vol.out{background:#0c0705;box-shadow:inset 0 0 2.5px #000;transform:none;filter:none}.vol.out .ti,.vol.out::before,.vol.out::after{opacity:0}
+.vol.obj{background:transparent;box-shadow:none;border-radius:4px}.vol.obj::before,.vol.obj::after{display:none}
+.vol.obj:hover,.vol.obj:focus-visible{transform:none;filter:none;box-shadow:0 0 4px 1.5px rgba(255,232,180,.35)}
+.slab{position:absolute;z-index:2;transform:translateX(-50%);white-space:nowrap;pointer-events:none;font:600 3.3px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:rgba(238,224,192,.92);text-shadow:0 .3px .3px #000}
+.slab.ink{font-size:4.6px;color:rgba(242,230,204,.95)}
+body.reading .hint,body.reading #music,body.reading #anthemCard,body.reading #acts{opacity:0;pointer-events:none}
+#back{position:fixed;z-index:6;top:max(14px,env(safe-area-inset-top));left:max(3.2vw,16px);padding:8px 16px 7px;border:0;border-radius:999px;cursor:pointer;background:rgba(18,13,10,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#CDBB96;font:400 13px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;opacity:0;pointer-events:none;transition:opacity .4s ease}
+#back::before{content:'‹ ';letter-spacing:0}
+body.reading #back{opacity:1;pointer-events:auto}
+.pull{position:fixed;z-index:8;pointer-events:none;background-image:url(img/library.jpg);background-repeat:no-repeat;border-radius:1px;transform-origin:50% 50%}
+.pull.obj{border-radius:6px}
+/* the open book */
+#book.spread{display:none;position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100vw - 22px));height:min(640px,calc(100vh - 48px));max-height:none;
+ overflow:visible;padding:0;border:0;border-radius:4px;background:var(--hide,#4a2418);box-shadow:0 0 0 7px var(--hide,#4a2418),0 0 0 8px rgba(0,0,0,.35),0 50px 90px -20px rgba(0,0,0,.85);
+ grid-template-columns:44% 56%;perspective:2400px;color:#2A1F14}
+#book.spread.show{display:grid}
+#book.spread .pg{position:relative;height:100%;overflow:auto;-webkit-overflow-scrolling:touch;min-height:0;max-height:none}
+#book.spread .pg.l{display:flex;align-items:center;justify-content:center;padding:18px;background:linear-gradient(90deg,#EEE4CF,#F6EFE1 70%,#E7DAC0 94%,#C9B994);box-shadow:-1px 0 0 #E4D8BF,-2px 0 0 #CDBFA2,-3px 0 0 #E4D8BF,-4px 0 0 #C4B596;border-radius:3px 0 0 3px;transition:opacity .35s ease}
+#book.spread .pg.l img,#book.spread .pg.l video,#book.spread .pg.l iframe{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border:0;filter:none}
+#book.spread .pg.l.white img{object-fit:contain;background:#fff}
+#book.spread .pg.l.dark video,#book.spread .pg.l.dark iframe{object-fit:contain;background:#111;height:auto;aspect-ratio:16/9}
+#book.spread .pg.l.title span{font:400 clamp(22px,3vw,34px)/1.2 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;text-align:center;color:#3A2A1A;padding:0 10%}
+#book.spread .pg.l.plain{padding:14px}
+#book.spread .pg.r{padding:clamp(20px,4.2vw,46px) clamp(16px,4vw,48px) 34px;background:linear-gradient(90deg,#C9B994,#E9DDC4 3%,#F6EFE1 14%,#F8F2E6);box-shadow:1px 0 0 #E4D8BF,2px 0 0 #CDBFA2,3px 0 0 #E4D8BF,4px 0 0 #C4B596;border-radius:0 3px 3px 0}
+#book.closed .pg.l{opacity:0}
+#book.spread .x{position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;background:transparent;color:#7A6347;font:400 24px/1 'Libre Caslon Text',Georgia,serif;cursor:pointer}
+#book.spread .k{font:600 10.5px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#8A6B3A;margin:0 0 4px}
+#book.spread h2{font:400 clamp(22px,3vw,34px)/1.12 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;color:#1F1710;margin:8px 0 14px;text-wrap:balance}
+#book.spread p{font:400 clamp(13.5px,1.45vw,15.5px)/1.62 'Libre Caslon Text',Georgia,serif;color:#3A2E22;margin:0 0 12px;max-width:60ch}
+#book.spread p.sub{font-style:italic;color:#5A4630}
+#book.spread p.y{font:600 11px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.2em;color:#6B1A2E;margin:0 0 18px}
+#book.spread p.st{border:0!important;padding:0!important}
+#book.spread p.vk{font:600 10.5px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#8A6B3A;margin:18px 0 4px}
+#book.spread p.vv{font:400 clamp(18px,2.2vw,24px)/1.35 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;color:#1F1710;margin:0 0 6px}
+#book.spread p.em{font-style:italic;font-size:clamp(14px,1.6vw,17px)}
+#book.spread .links{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+#book.spread .li{font:400 13px/1.4 'Libre Caslon Text',Georgia,serif;letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;color:#6B1A2E;text-decoration:none;border:0}
+#book.spread .links span{color:#B09A78}
+#book.spread .cta{display:inline-block;margin-top:8px;padding:0 0 3px;background:none;border:0;border-bottom:1px solid #6B1A2E;border-radius:0;color:#6B1A2E;font:400 13px/1.3 'Libre Caslon Text',Georgia,serif;letter-spacing:.14em;font-variant:small-caps;text-transform:lowercase;text-decoration:none}
+#book.spread .ylink{color:#6B1A2E;font-style:italic}
+#book.spread .card.env{width:100%;background:transparent;border:0;padding:0;box-shadow:none;margin:0}
+#book.spread .card.env .cta.mail{max-width:none;font-size:clamp(10.5px,1.9vw,19px)!important;padding:0 5% 17%!important;border:0;letter-spacing:.01em!important;font-variant:normal;text-transform:none!important}
+#book .cover{position:absolute;top:0;bottom:0;left:44%;right:0;z-index:3;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:0 4px 4px 0;
+ background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 5%),radial-gradient(120% 90% at 40% 35%,rgba(255,255,255,.07),rgba(0,0,0,.28)),var(--hide,#4a2418);
+ box-shadow:inset 0 0 0 10px rgba(0,0,0,.08),inset 0 0 0 11px rgba(222,190,120,.55),inset 0 0 0 14px rgba(0,0,0,0),inset 0 0 0 15px rgba(222,190,120,.35),0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;pointer-events:none}
+#book .cover .ct{padding:0 16%;text-align:center;font:400 clamp(18px,2.6vw,30px)/1.25 'Libre Caslon Display','Libre Caslon Text',Georgia,serif;letter-spacing:.06em;color:#E6CB8A;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+#book:not(.show) .cover{display:none}
+@media(max-width:620px){#book.spread{grid-template-columns:42% 58%;height:min(560px,calc(100vh - 120px))}#book .cover{left:42%}#book.spread .pg.l{padding:10px}#book.spread .pg.r{padding:30px 14px 24px}#book.spread .x{top:2px;right:2px}}
+@media(prefers-reduced-motion:reduce){.vol{transition:none}}
+</style>
+<style>body.reading .bay.on{box-shadow:none!important;background:transparent!important}body.reading .arrow{display:none}#book.closed{background:transparent;box-shadow:none}#book.closed .pg{opacity:0}</style>
+<style>
+html,body{touch-action:manipulation}
+body.tiny .vol .ti,body.tiny .slab{opacity:0}
+body.tiny .vol::before,body.tiny .vol::after{opacity:0}
+body.tiny .vol{background:transparent;box-shadow:none}
+#idx{display:none;position:fixed;z-index:4;left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 40px));grid-template-columns:1fr 1fr;gap:2px 18px}
+body.portrait.mini:not(.reading) #idx{display:grid}
+#idx button{background:none;border:0;border-bottom:1px solid rgba(205,187,150,.2);padding:13px 2px 11px;text-align:left;cursor:pointer;color:#E3D3B0;font:400 15px/1 'Libre Caslon Text',Georgia,serif;letter-spacing:.16em;font-variant:small-caps;text-transform:lowercase;-webkit-tap-highlight-color:transparent}
+#idx button:active,#idx button:focus-visible{color:#FFF4DA;outline:none}
+body.portrait.mini .hint{display:none}
+body.mini:not(.portrait):not(.reading) #idx{display:flex;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:calc(100vw - 24px);overflow-x:auto;gap:0;padding:0 8px;border-radius:999px;background:rgba(18,13,10,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#idx button.aw{grid-column:1/-1;text-align:center}@media(min-width:700px){body.portrait #idx{width:min(520px,calc(100vw - 80px));gap:4px 40px}body.portrait #idx button{font-size:19px;padding:17px 2px 15px}}body.mini:not(.portrait):not(.reading) #idx button{order:var(--o);border:0;padding:11px 10px 10px;white-space:nowrap;font-size:13px}
+body.mini .hint{display:none}
+@media (orientation:portrait),(max-width:620px){
+ #book.spread{grid-template-columns:1fr;grid-template-rows:52% 48%;width:calc(100vw - 24px);height:calc(100vh - 120px);height:calc(100dvh - 120px)}
+ #book .cover{left:0;border-radius:4px}
+ #book.spread .pg.l{border-radius:3px 3px 0 0;box-shadow:none;background:linear-gradient(180deg,#EEE4CF,#F6EFE1 80%,#E2D5BA)}
+ #book.spread .pg.r{border-radius:0 0 3px 3px;box-shadow:none;background:linear-gradient(180deg,#D8CAA8,#F3EBDB 6%,#F8F2E6);padding:26px 20px 28px}
+ #book.spread .pg.l .card.env .cta.mail{max-width:min(300px,33vh)!important;margin:0 auto}
+ #book.spread h2{font-size:24px}
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@500&display=swap">
+<style id="salon">
+/* one warm grade over the room: candlelight, slight sepia, soft vignette, fine grain */
+#stage>img,.pull{filter:sepia(.2) saturate(.88) contrast(1.06) brightness(.97) hue-rotate(-4deg)}
+#view::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:radial-gradient(120% 95% at 50% 42%,rgba(255,214,150,.06) 0%,rgba(40,22,8,0) 55%,rgba(22,12,4,.38) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .28 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>");
+ background-size:auto,160px 160px;mix-blend-mode:multiply;opacity:.95}
+body{background:#140d08}
+/* book spines: gilt-tooled titles and raised bands */
+.vol{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.14) 24%,rgba(255,226,170,.07) 46%,rgba(0,0,0,.12) 62%,rgba(0,0,0,.55))!important}
+.vol::before,.vol::after{left:9%!important;right:9%!important;height:1.5px!important;box-shadow:none!important;
+ background:linear-gradient(180deg,rgba(226,192,119,.9) 0 16%,rgba(0,0,0,.6) 16% 30%,rgba(255,232,186,.28) 30% 52%,rgba(0,0,0,.6) 52% 84%,rgba(226,192,119,.9) 84%)!important}
+.vol::before{top:2.5%!important}.vol::after{bottom:3%!important}
+/* spine titles on a solid leather label, gilt lettering, readable at a glance */
+.vol .ti{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:.05em!important;line-height:1.04!important;
+ max-height:82%!important;max-width:calc(100% - .8px);box-sizing:border-box;padding:1px .55px!important;border-radius:.45px;
+ color:#F6E2A8!important;-webkit-text-fill-color:#F6E2A8;text-shadow:0 .3px 0 #000,0 0 .5px rgba(0,0,0,.9)!important;filter:none!important;
+ background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.06) 45%,rgba(0,0,0,.4)),#3a140f!important;-webkit-background-clip:border-box;background-clip:border-box;
+ box-shadow:inset 0 0 0 .3px rgba(232,198,124,.95),inset 0 0 0 .75px #3a140f,inset 0 0 0 .95px rgba(232,198,124,.55),0 .3px .6px rgba(0,0,0,.8)}
+.vol[data-j$="1"] .ti,.vol[data-j$="3"] .ti,.vol[data-j$="5"] .ti,.vol[data-j$="7"] .ti,.vol[data-j$="9"] .ti{
+ background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.06) 45%,rgba(0,0,0,.4)),#17110d!important;
+ box-shadow:inset 0 0 0 .3px rgba(232,198,124,.95),inset 0 0 0 .75px #17110d,inset 0 0 0 .95px rgba(232,198,124,.55),0 .3px .6px rgba(0,0,0,.8)}
+.vol:hover .ti,.vol:focus-visible .ti,.vol.lit .ti{color:#FFF0C4!important;-webkit-text-fill-color:#FFF0C4}
+/* EMAAR spine: wide-spaced capitals */
+.vol .ti.wide{letter-spacing:.32em!important;font-family:'Cormorant Garamond','IM Fell English SC',Georgia,serif!important;font-weight:500!important;padding-top:1.4px!important}
+/* gallery books: every photo whole, one under another */
+#bpic.gal{display:block!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;padding:14px 14px 4px!important;background:#fbf7ee!important}
+#bpic.gal figure{margin:0 0 16px}
+#bpic.gal img{position:static!important;display:block;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;box-shadow:0 1px 4px rgba(60,40,20,.25)}
+#bpic.gal figcaption{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:14px;color:#5a4632;text-align:center;margin-top:6px}
+/* shelf names: lettering only, gilt tooled into the dark wood */
+.slab,.bay:not(.wall) .plaque{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;font-weight:400!important;text-transform:none!important;
+ background:linear-gradient(180deg,#FBEFC4 0%,#E2C077 34%,#A97F33 52%,#D9B866 70%,#F3DE9E 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;
+ filter:drop-shadow(0 1px 0 rgba(0,0,0,.95)) drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 8px rgba(0,0,0,.6))}
+.slab{letter-spacing:.14em!important;filter:drop-shadow(0 .3px 0 rgba(0,0,0,.95)) drop-shadow(0 0 .9px rgba(0,0,0,.9))}
+.bay:not(.wall) .plaque{font-size:14px!important;letter-spacing:.12em!important}
+.bay:not(.wall):hover .plaque,.bay:not(.wall):focus-visible .plaque,.bay:not(.wall).on .plaque{filter:drop-shadow(0 1px 0 rgba(0,0,0,.95)) drop-shadow(0 0 3px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(255,206,120,.35))}
+.bay.wall .plaque{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;font-weight:400!important;font-size:12.5px!important;text-transform:none!important;letter-spacing:.14em!important;color:#E2C47E!important;text-shadow:0 -1px 0 rgba(0,0,0,.75),0 1px 0 rgba(255,236,190,.18)!important}
+/* the open book: aged laid paper, printer's flowers, a calf cover with gilt fillets */
+#book.spread .pg.l,#book.spread .pg.r{background-color:#EFE3C8!important;
+ background-image:radial-gradient(140% 120% at 50% 50%,rgba(0,0,0,0) 62%,rgba(120,82,36,.22) 100%),
+  radial-gradient(5px 4px at 18% 82%,rgba(150,104,52,.16),transparent),radial-gradient(7px 5px at 86% 12%,rgba(150,104,52,.12),transparent),radial-gradient(4px 4px at 72% 91%,rgba(150,104,52,.14),transparent),
+  repeating-linear-gradient(90deg,rgba(120,90,50,.045) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(180deg,rgba(120,90,50,.02) 0 1px,transparent 1px 3px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")!important;
+ background-size:auto,auto,auto,auto,auto,auto,220px 220px!important}
+#book.spread .pg.l{box-shadow:inset -18px 0 22px -14px rgba(70,44,18,.38),-1px 0 0 #E4D6B8,-2px 0 0 #C9B790,-3px 0 0 #E4D6B8,-4px 0 0 #BFAB84!important}
+#book.spread .pg.r{box-shadow:inset 18px 0 22px -14px rgba(70,44,18,.38),1px 0 0 #E4D6B8,2px 0 0 #C9B790,3px 0 0 #E4D6B8,4px 0 0 #BFAB84!important}
+#book.spread h2{font-family:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;color:#24170D}
+#book.spread h2::after{content:'❦';display:block;margin-top:10px;font:400 .5em/1 'IM Fell English',Georgia,serif;color:#8A6B3A}
+#book.spread p{color:#34281C}
+#book.spread .k,#book.spread p.y,#book.spread p.vk{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;font-weight:400!important;text-transform:none!important;letter-spacing:.16em!important;font-size:13px!important}
+#book.spread .li,#book.spread .cta,#back,#acts,#idx button{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;font-variant:normal!important;text-transform:none!important}
+#book .cover{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 5%),radial-gradient(120% 90% at 40% 35%,rgba(255,236,200,.08),rgba(0,0,0,.34)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"),var(--hide,#4a2418)!important;background-size:auto,auto,180px 180px,auto!important;background-blend-mode:normal,normal,multiply,normal}
+#book .cover .ct{font-family:'IM Fell English SC','Libre Caslon Text',Georgia,serif!important;letter-spacing:.08em;
+ background:linear-gradient(180deg,#FBEFC4 0%,#E2C077 34%,#A97F33 52%,#D9B866 70%,#F3DE9E 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.7))}
+#book .cover .ct::before,#book .cover .ct::after{content:'❦';display:block;font:400 .6em/1 'IM Fell English',Georgia,serif;margin:14px 0}
+#book .cover .ct::after{transform:rotate(180deg)}
+.hint{font-family:'IM Fell English','Libre Caslon Text',Georgia,serif!important}
+</style>
+<style>
+#idx,#acts{display:none!important}
+.bay .plaque{font-size:var(--pf,12.5px)!important}
+body.mini .bay .plaque{letter-spacing:.06em!important}
+body.tight .bay:not(.wall) .plaque{width:min-content!important;white-space:normal!important;text-align:center;line-height:1.05!important}
+body.mini .bay.wall .plaque{opacity:1}
+body.portrait .arrow{top:calc(var(--ib,60vh) + 14px);margin-top:0;width:40px;height:40px;font-size:24px;line-height:36px}
+body.portrait.fits .arrow,body.open .arrow,body.reading .arrow{display:none}
+body.portrait:not(.open):not(.reading) .hint{display:block!important;opacity:1;position:fixed;top:calc(var(--ib,60vh) + 18px);bottom:auto;left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 130px);white-space:normal;font-size:14px;padding:8px 16px 7px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="view"><div id="tilt"><div id="stage"><img src="img/library.jpg" alt="Sharifah AlEssa’s library: a wall of bookcases behind a leather sofa"><canvas id="gl" aria-hidden="true"></canvas></div></div></div>
+<div class="vignette"></div>
+<button class="arrow" id="prev" aria-label="Look left">‹</button><button class="arrow" id="next" aria-label="Look right">›</button>
+<div class="shade"></div>
+<header>
+<h1 class="name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sharifah AlEssa</h1>
+</header>
+<noscript><p style="position:fixed;inset:auto 16px 16px;z-index:9;background:#FAF7F2;color:#1A1416;padding:16px">This library needs JavaScript. <a href="portfolio.html">Read the text version</a>.</p></noscript>
+<p class="hint">Choose a shelf by its name.</p>
+<section id="drawer" aria-label="Shelf" aria-hidden="true">
+<div class="dhead"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><span class="dplaque" id="dtitle"></span><p class="dnote" id="dnote"></p></div><button class="x" id="dclose" aria-label="Close the shelf">×</button></div>
+<div class="shelf" id="shelf"></div>
+</section>
+<div id="veil"></div>
+<article id="book" role="dialog" aria-modal="true" aria-labelledby="btitle">
+<div class="pic" id="bpic"></div>
+<div class="txt pg r"><button class="x" id="bclose" aria-label="Put the book back">×</button><p class="k" id="bk"></p><h2 id="btitle"></h2><div id="bbody"></div></div>
+</article>
+<script>
+{
+const IMG_W=1710,IMG_H=953;
+// bookcase bays on the photo (x from, x to); the portrait bay in the middle is left as it is
+const BAY_TOP=4,BAY_BOTTOM=445;
+const colors=['#5A1E1E','#1F3B2D','#1E2A4A','#6B4A2B','#2A1D17','#7A2A22','#24402F','#3A2F55'];
+const gram={x:[585,720],y:[355,530]};
+const sections=[{"x": [843, 988], "label": "Bio", "bio": true, "note": "", "books": [{"kind": "bio", "t": "Sharifah AlEssa", "spine": "Sharifah AlEssa", "at": {"x": 908, "y": 148, "w": 15, "h": 47, "c": "#4d3824", "f": 5.4}}], "labels": [], "zoom": {"x": 849, "w": 133, "h": 62}}, {"x": [694, 838], "label": "Features", "note": "", "books": [{"g": "Magazines", "t": "Forbes", "s": "Forbes feature · LJS1", "img": "img/forbes.jpg", "at": {"x": 715, "y": 141, "w": 12, "h": 54, "c": "#8a533a", "f": 5.6}}, {"g": "Newspapers", "t": "Newspaper feature", "s": "“المهندسة المعمارية شريفة العيسى: حين تتحول العمارة إلى أداة إنقاذ.. التصميم يبدأ من الإنسان”", "img": "img/newspaper.jpg", "at": {"x": 743, "y": 141, "w": 15, "h": 54, "c": "#966145", "f": 5.4}}, {"g": "Interviews", "t": "IHC Magazine interview", "spine": "IHC Magazine", "s": "IHC Magazine · 1st place winner of DIHAD Hackathon", "d": "IHC is International Humanitarian City, the largest humanitarian hub in the world.", "yt": "jlJz7Fd2YoU", "img": "img/stories/ihc-magazine-dihad-hackathon.jpg", "fit": "contain", "at": {"x": 773, "y": 143, "w": 15, "h": 52, "c": "#9b684b", "f": 5.6}}, {"g": "Television", "t": "Emirates TV", "spine": "Emirates TV", "s": "Emirates TV · Mohammed bin Rashid Centre for Government Innovation", "d": "Emirates TV covered the ceremony where the Mohammed bin Rashid Centre for Government Innovation honoured the winners of its Innovation Pitches initiative, Sharifah among them.", "vid": "media/north-star-by-gitex-global.mp4", "img": "img/stories/emirates-tv-mbrcgi-innovation-pitches.jpg", "fit": "contain", "at": {"x": 805, "y": 143, "w": 12, "h": 52, "c": "#95634a", "f": 5.6}}], "labels": [], "zoom": {"x": 700, "w": 132, "h": 69}}, {"x": [540, 690], "label": "Articles", "note": "", "books": [{"g": "Essays", "t": "Substack", "s": "Essays by Sharifah AlEssa", "link": ["Read on Substack", "https://substack.com/@sharifahalessa"], "at": {"x": 577, "y": 150, "w": 12, "h": 41, "c": "#af7339", "f": 5.6}}, {"t": "SDG 11.5", "s": "How the Life Jacket Shelter supports SDG Target 11.5", "slug": "life-jacket-shelter-sdg-11-5", "p": ["The Life Jacket Shelter aligns directly with SDG Target 11.5—reducing disaster deaths and people affected—through Indicator 11.5.1, which tracks deaths, missing persons, and directly affected persons per 100,000 population. In 2024, EM-DAT recorded 393 natural-hazard disasters causing 16,753 fatalities, while WMO reports about 2 million deaths from weather-, climate- and water-related hazards over 1970–2021. By combining buoyancy, protected communications and location features, Life Jacket Shelter helps authorities shorten time-to-rescue and generate evidence that maps to 11.5.1—supporting safer, more prepared communities."], "img": "img/stories/life-jacket-shelter-sdg-11-5.jpg", "g": "Articles", "at": {"x": 640, "y": 143, "w": 12, "h": 48, "c": "#5d5a36", "f": 5.6}}], "labels": [], "zoom": {"x": 546, "w": 138, "h": 63}}, {"x": [387, 535], "label": "Contact", "contact": true, "note": "", "books": [{"kind": "contact", "t": "Correspondence", "spine": "Correspondence", "at": {"x": 453, "y": 151, "w": 15, "h": 41, "c": "#3f3424", "f": 4.0}}], "labels": [], "zoom": {"x": 393, "w": 136, "h": 56}}, {"x": [1135, 1275], "label": "Diplomacy", "note": "", "books": [{"g": "Diplomacy", "t": "Pakistan Independence Day", "spine": "Pakistan", "s": "Two green flags. One celebrating the other.", "img": "img/stories/pakistan-independence-day.jpg", "p": ["On Pakistan’s Independence Day, Sharifah stood before 3,000 people in Riyadh as the Saudi speaker, in the presence of His Excellency Ahmad Farooq, Ambassador of Pakistan to the Kingdom.", "“To carry my country’s voice on another nation’s day is an honour that will stay with me.”"], "at": {"x": 1149, "y": 147, "w": 12, "h": 45, "c": "#666c3f", "f": 5.6}}, {"t": "Ministry of Foreign Affairs", "s": "Closing speech · next generation of ambassadors", "slug": "ministry-of-foreign-affairs", "p": ["I had the distinct honor of delivering the closing speech, representing the next generation of ambassadors. In my speech, I conveyed the invaluable insights shared by the Ministry of Foreign Affairs, covering key aspects of diplomacy, the history and evolution of protocols in foreign affairs. The initiative has been instrumental in ensuring that we are well-prepared for high-profile diplomatic engagements and the proficient handling of international protocols."], "g": "Diplomacy", "img": "img/stories/ministry-of-foreign-affairs.jpg", "spine": "Foreign Affairs", "imgs": [["img/stories/ministry-of-foreign-affairs-group.jpg", "Ministry of Foreign Affairs"], ["img/stories/ministry-of-foreign-affairs.jpg", "Closing speech"]], "at": {"x": 1172, "y": 145, "w": 15, "h": 47, "c": "#788146", "f": 5.4}}, {"g": "Diplomacy", "t": "Ignited Voices", "spine": "Ignited Voices", "s": "Misk Leadership programme · one of 100 chosen from more than 4,000", "img": "img/stories/diplomatic-ambassador.jpg", "p": ["From more than 4,000 candidates, Misk Leadership chose 100 for Ignited Voices, preparing them to represent on high-profile global platforms.", "The programme combined hands-on work, simulations, time with leaders and training in diplomatic protocol, beside delegates who were true voices of leadership."], "imgs": [["img/stories/ignited-voices-panel.jpg", "Ignited Voices panel"], ["img/stories/diplomatic-ambassador.jpg", "Certificate of completion"]], "at": {"x": 1197, "y": 145, "w": 15, "h": 47, "c": "#b97036", "f": 5.4}}, {"t": "KSrelief Forum", "s": "Riyadh International Humanitarian Forum", "slug": "the-riyadh-international-humanitarian-forum-by-king-salman-humanitarian-aid-and-relief-center-ksrel", "p": ["Under the theme of ‘Navigating the Future and Maintaining Response,’ Architect Sharifah AlEssa, founder and innovator of the Life Jacket Shelter, was engaged in transformative humanitarian conversations that advanced the pursuit of resilient, inclusive, and efficient global relief efforts.", "Her engagement in these conversations demonstrated the importance of innovation and collaboration in addressing today’s most pressing humanitarian challenges.", "This dialogue reflects a commitment to leadership and continuous pursuit of innovative, collaborative solutions."], "g": "Diplomacy", "img": "img/stories/the-riyadh-international-humanitarian-forum-by-king-salman-humanitarian-aid-and-relief-center-ksrel.jpg", "at": {"x": 1222, "y": 153, "w": 15, "h": 39, "c": "#a2804f", "f": 5.4}}, {"g": "Diplomacy", "t": "COP16 Riyadh", "spine": "COP16", "s": "United Nations COP16 · Riyadh", "img": "img/stories/cop16-riyadh-un.jpg", "fit": "contain", "p": ["An inspiring experience at the United Nations COP16 in Riyadh."], "at": {"x": 1248, "y": 153, "w": 12, "h": 39, "c": "#a77e51", "f": 5.6}}], "labels": [], "zoom": {"x": 1137, "w": 136, "h": 62}}, {"x": [1278, 1415], "label": "Venture", "note": "", "ljs1": true, "books": [{"g": "LJS1", "kind": "vmv", "t": "Vision, Mission, Values", "spine": "Vision", "at": {"x": 1296, "y": 32, "w": 12, "h": 36, "c": "#48361e", "f": 5.6}}, {"g": "LJS1", "t": "Life Jacket Shelter", "s": "Founder", "d": "Protects people through the whole journey: afloat in the water, sheltered and warm on land, and identifiable until their families find them. The first upgrade to the life jacket in thirty years, patented.", "img": "img/expo.jpg", "fit": "contain", "c": "#BE2F25", "link": ["Visit LJS1.com", "https://www.LJS1.com"], "at": {"x": 1324, "y": 34, "w": 15, "h": 34, "c": "#3b2b15", "f": 4.6}}, {"g": "Catalogue", "t": "Life Jacket Shelter", "spine": "LJS1", "s": "Keeps people afloat, sheltered and identifiable until help arrives", "img": "img/ljs1/ljs1-shelter.jpg", "fit": "contain", "c": "#F4F1EC", "fc": "#BE2F25", "p": ["Save time: ends repeated search cycles and speeds up rescue at every phase.", "Save lives: makes rescue simpler, protecting more lives in the critical moments.", "Every unit can carry the buyer’s logo."], "link": ["Sizes and technical details: download the catalogue", "catalogue/LJS1-Catalogue.pdf"], "at": {"x": 1355, "y": 32, "w": 12, "h": 36, "c": "#c6591f", "f": 5.6}}, {"g": "Catalogue", "t": "The Rescue Cycle", "s": "Pre-crisis · response · recovery · aftermath", "img": "img/ljs1/rescue-cycle.jpg", "fit": "contain", "c": "#BE2F25", "p": ["From pre-positioned stock to the moment families are identified and reunited, it stays with the person through every stage of a crisis."], "at": {"x": 1382, "y": 32, "w": 15, "h": 36, "c": "#b04c18", "f": 4.8}}, {"g": "Catalogue", "t": "SOLAS LJS", "s": "Orange jacket and pouch · CCS certified to the SOLAS standard · keeps every passenger findable", "img": "img/ljs1/solas-ljs.jpg", "fit": "contain", "c": "#F4F1EC", "fc": "#BE2F25", "p": ["Save time: no passenger goes back to a cabin for a phone or passport, so everyone reaches the muster station faster.", "Save cost: every passenger stays findable, so searches are shorter and need fewer rescue resources.", "Save lives: turns an unconscious wearer face up, mouth clear of the water, with a whistle, buddy line and lifting loop.", "CCS certified to the SOLAS standard (LSA Code). The buyer’s logo goes on the pouch."], "at": {"x": 1296, "y": 90, "w": 12, "h": 39, "c": "#6a5a26", "f": 5.4}}, {"g": "Catalogue", "t": "Who it serves", "s": "Humanitarian relief · cruise, yachts and fleets · coast guard and civil protection", "c": "#BE2F25", "p": ["Humanitarian and refugee response: displaced families stay warm, sheltered and identifiable, so they can be reunited.", "Flood and disaster response: pre-positioned stock is ready to hand out the moment it is needed.", "Cruise, yachts, fleets and charter: the crew keep their passports safe, and the guests keep their phones and valuables with them.", "Coast guard and civil protection: survivors are kept warm from the moment they are rescued, when hypothermia is the greatest danger."], "link": ["Write to LJS1", "mailto:contact@LJS1.com?subject=LJS1%20catalogue"], "at": {"x": 1324, "y": 90, "w": 15, "h": 39, "c": "#b63f1c", "f": 5.4}}, {"g": "Catalogue", "t": "Product Catalogue", "spine": "Catalogue", "s": "Both products, with technical sheets · PDF", "img": "img/ljs1/catalogue-cover.jpg", "fit": "contain", "c": "#F4F1EC", "fc": "#BE2F25", "d": "Download it and share it with your team.", "link": ["Download the catalogue", "catalogue/LJS1-Catalogue.pdf"], "at": {"x": 1355, "y": 91, "w": 12, "h": 38, "c": "#703316", "f": 5.6}}, {"t": "Inclusion Summit", "s": "Exhibitor · American University in Dubai", "slug": "exhibiting-at-the-inclusion-summit", "p": ["Rescue Innovation for People of Determination to Determine Their Location Architect Sharifah AlEssa exhibited her Life Jacket Shelter at the Middle East Summit: Social Inclusion of Individuals with Developmental Disabilities. The event was hosted at the American University in Dubai in collaboration with the British University in Dubai, aimed at fostering accessibility and inclusion."], "g": "Exhibitions", "img": "img/stories/exhibiting-at-the-inclusion-summit.jpg", "at": {"x": 1382, "y": 91, "w": 15, "h": 38, "c": "#2f2111", "f": 5.4}}, {"g": "Exhibitions", "t": "First Future Resilient Forum", "spine": "First Future Resilient Forum", "s": "Mohammed bin Rashid Library", "d": "Chosen by Dubai Police to showcase her innovation for resilience at the First Future Resilient Forum, held at the Mohammed bin Rashid Library.", "img": "img/stories/resilience-forum-dubai-police.jpg", "fit": "contain", "at": {"x": 1292, "y": 146, "w": 15, "h": 40, "c": "#655435", "f": 3.8}}, {"t": "DIHAD", "s": "Winning project · humanitarian aid", "slug": "featured-at-dihad", "p": ["As a DIHAD Winning Project, the Life Jacket Shelter was reviewed by pioneers in the humanitarian field for strengthening on-ground relief and recovery efforts. This product-ready solution is designed for rapid deployment by coast guards, civil defense, disaster response agencies, and humanitarian aid organizations.", "At DIHAD, the Life Jacket Shelter was demonstrated as a multifunctional survival solution — integrating flotation support, transformable shelter, secure document protection, and insect-resistant mesh, all within a single compact form.", "Contributing to conversations that shape real-world readiness, response, and aid.", "LIFE JACKET SHELTER = LIFE"], "g": "Exhibitions", "img": "img/stories/featured-at-dihad.jpg", "at": {"x": 1317, "y": 139, "w": 12, "h": 47, "c": "#5a4c2f", "f": 5.6}}, {"g": "Exhibitions", "t": "Monaco Yacht Show", "spine": "Monaco", "s": "Monaco Yacht Show · LJS1", "img": "img/stories/monaco-yacht-show.jpg", "fit": "contain", "at": {"x": 1340, "y": 139, "w": 12, "h": 47, "c": "#625031", "f": 5.6}}, {"g": "Innovation", "t": "Head of Lifeguards", "spine": "Lifeguards", "s": "Testimonial · Mr. Firdy, Head of Lifeguards", "p": ["“Breaking decades of stagnation in life-saving gear with a multifunctional survival solution. It’s a lifeline, not just a life jacket.”", "Mr. Firdy, Head of Lifeguards"], "img": "img/stories/head-of-lifeguards.jpg", "fit": "contain", "link": ["Watch his testimony on LinkedIn", "https://lnkd.in/p/d7Pd2htq"], "at": {"x": 1363, "y": 139, "w": 12, "h": 47, "c": "#876e40", "f": 5.6}}, {"g": "Innovation", "t": "Global Humanitarian Leadership", "s": "Testimonial · International Humanitarian City", "img": "img/stories/meeting-ihc-ceo.jpg", "spine": "Humanitarian Leadership", "fit": "contain", "p": ["Honoured at the world’s largest international humanitarian aid logistics hub, International Humanitarian City, by its CEO, Mr. Giuseppe Saba."], "at": {"x": 1385, "y": 142, "w": 15, "h": 44, "c": "#554227", "f": 4.8}}], "labels": [], "zoom": {"x": 1282, "w": 129, "h": 169}}, {"x": [1418, 1555], "label": "Keynote Speaker", "note": "", "books": [{"t": "Expo Dubai", "s": "Speaker, exhibitor and innovator", "slug": "expo-2020-dubai-1", "p": ["Architect Sharifah AlEssa exhibited her innovations at EXPO Dubai."], "g": "Keynotes", "img": "img/expo.jpg", "at": {"x": 1435, "y": 32, "w": 15, "h": 36, "c": "#795126", "f": 5.4}}, {"t": "Dubai Boat Show", "s": "Speaker · Leisure Yachting Conference, Dubai World Trade Centre", "slug": "annual-dubai-leisure-yachting-conference", "p": ["Sharifah AlEssa spoke at the prestigious Annual Dubai Leisure Yachting Conference, orchestrated by Dubai World Trade Centre. This esteemed event convened the foremost experts and visionaries from the global yachting industry. The discussions were deeply inspiring, exploring strategies that redefine excellence and success. The conference featured some of the top minds in the yachting world, showcasing unparalleled sophistication and serving as a global assembly of elite minds."], "g": "Keynotes", "img": "img/stories/annual-dubai-leisure-yachting-conference.jpg", "at": {"x": 1464, "y": 32, "w": 15, "h": 36, "c": "#9b5d2c", "f": 5.4}}, {"t": "Bridging Generations", "s": "Opening speech · Ministry of Community Development", "slug": "opening-speech-bridging-generations-through-technology", "p": ["In an inspiring opening speech at the \"Tech for All Ages: Bridging Generations\" initiative by Ministry of Community Development and Al Mawakeb Al Khawaneej, Sharifah AlEssa eloquently highlighted the transformative power of technology in connecting generations. Addressing an audience comprising senior citizens and students, Sharifah emphasized the role of contemporary technology in fostering lifelong learning and intergenerational solidarity. Her words, echoing the spirit of continuous growth and unity, set the tone for a day of meaningful exchange and learning, truly embodying the essence of bridging generations through the lens of technology."], "vid": "media/opening-speech-bridging-generations-through-technology.mp4", "g": "Speeches", "at": {"x": 1493, "y": 38, "w": 15, "h": 30, "c": "#321a08", "f": 3.8}}, {"t": "Prince Sultan University", "s": "Speech she wrote and delivered · King Fahd Cultural Center", "slug": "speech-showcased", "p": ["A speech Sharifah wrote and delivered for Prince Sultan University, presented at the King Fahd Cultural Center to inspire the next generation to build their future."], "g": "Speeches", "img": "img/stories/speech-showcased.jpg", "spine": "Prince Sultan", "at": {"x": 1522, "y": 38, "w": 15, "h": 30, "c": "#2b1106", "f": 5.4}}, {"t": "Rise Up", "s": "Saudi Summit · Speaker and Master of Ceremonies, KACST Riyadh", "slug": "saudi-summit", "p": ["At King Abdulaziz City for Science and Technology, Sharifah AlEssa spoke on the first day at the Creative Stage, the second day on the Capital Stage, and on the final day was the Master of Ceremony on the main stage, gathering VCs, entrepreneurs, investors, and the startup ecosystem. The event was a fantastic platform for innovation and networking in Saudi Arabia."], "g": "Keynotes", "img": "img/stories/saudi-summit.jpg", "spine": "Rise Up", "at": {"x": 1441, "y": 89, "w": 12, "h": 40, "c": "#633312", "f": 5.6}}, {"t": "GITEX", "s": "Presenting the latest innovation", "slug": "gitex", "p": ["GITEX Architect Sharifah AlEssa presented her latest innovation at GITEX, the world’s largest enterprise and government technology event ."], "g": "Keynotes", "img": "img/stories/gitex.jpg", "at": {"x": 1480, "y": 89, "w": 12, "h": 40, "c": "#a44e21", "f": 5.6}}, {"g": "Speeches", "t": "The PSU Anthem", "s": "Author of the first university anthem (Women of PSU)", "link": ["Listen on YouTube", "https://youtu.be/EV3LRMquu0M"], "at": {"x": 1518, "y": 88, "w": 15, "h": 41, "c": "#793c17", "f": 5.4}}], "labels": [], "zoom": {"x": 1422, "w": 129, "h": 112}}, {"x": [1558, 1690], "label": "Architecture", "note": "", "books": [{"t": "Women in Construction", "s": "Talk · “Creating Creative Impact”, Saudi Arabia", "slug": "leading-women-in-construction", "p": ["Architect Sharifah AlEssa presented “Creating Creative Impact” in a leading construction conference in the kingdom of Saudi Arabia."], "g": "Talks", "img": "img/stories/leading-women-in-construction.jpg", "at": {"x": 1576, "y": 32, "w": 15, "h": 36, "c": "#583312", "f": 4.0}}, {"t": "Cairo Design Week", "s": "Master of Ceremonies · Maadi Yacht Club, Cairo", "slug": "cairo-design-week", "p": ["Master of Ceremonies Sharifah AlEssa took the stage at the Maadi Yacht Club, orchestrating the event with unparalleled grace and expertise. In the enlightening session titled “Building Green, Building Gold,” she moderated discussions that delved into the financial and environmental facets of sustainable architecture. She was awarded by Dalia Las, CEO of Esorus, for her role as a partner in the success of Cairo Design Week and was honored at the Design Haus."], "g": "Talks", "img": "img/stories/cairo-design-week.jpg", "at": {"x": 1603, "y": 32, "w": 15, "h": 36, "c": "#1f0e02", "f": 4.4}}, {"t": "World Trade Center", "s": "Innovative architectural design", "slug": "world-trade-center", "p": ["Architect Sharifah AlEssa presented her innovative architectural design at the World Trade Center"], "g": "Design", "img": "img/stories/world-trade-center.jpg", "at": {"x": 1630, "y": 34, "w": 15, "h": 34, "c": "#472008", "f": 4.0}}, {"t": "Engineering Relief", "s": "Keynote · the biggest construction conference in Egypt", "slug": "engineering-relief-cairo", "p": ["Architect Sharifah AlEssa presented “Engineering Relief” the latest innovative life saving designs and technologies in Cairo, Egypt."], "g": "Talks", "img": "img/stories/engineering-relief-cairo.jpg", "at": {"x": 1657, "y": 32, "w": 15, "h": 36, "c": "#180700", "f": 4.4}}, {"t": "Everything Architecture", "s": "Keynote · “Future Rescue Innovation”", "slug": "future-rescue-innovation", "p": ["At Everything Architecture a world-class exclusive conference where industry experts talk about the future of architecture, collaboration, innovation and inspiration. Architect Sharifah AlEssa keynote speaker."], "g": "Talks", "img": "img/stories/future-rescue-innovation.jpg", "at": {"x": 1576, "y": 91, "w": 15, "h": 37, "c": "#68210d", "f": 4.0}}, {"g": "Practice", "t": "Emaar", "spine": "EMAAR", "wide": 1, "s": "Her work at Emaar · Downtown Dubai", "imgs": [["img/stories/emaar-between-the-towers.jpg", "Between the towers"], ["img/stories/emaar-downtown-site.jpg", "On site, Downtown Dubai"], ["img/stories/emaar-beside-burj-khalifa.jpg", "Beside Burj Khalifa"]], "at": {"x": 1604, "y": 90, "w": 12, "h": 38, "c": "#402008", "f": 5.6}}, {"g": "Research", "t": "Relief Architecture", "s": "Research and design for crisis and rescue", "p": ["Architecture that responds when disaster strikes: designing the helping hand in times of need.", "She presented her Future Rescue Innovation at Everything Architecture, Dubai World Trade Centre."], "imgs": [["img/stories/future-rescue-innovation.jpg", "Future Rescue Innovation · Everything Architecture"]], "at": {"x": 1630, "y": 98, "w": 15, "h": 30, "c": "#331b06", "f": 3.8}}, {"g": "Portfolio", "t": "Portfolio", "s": "Design projects", "imgs": [["img/stories/adrenalin-rush.jpg", "Adrenalin Rush"]], "at": {"x": 1658, "y": 93, "w": 12, "h": 35, "c": "#191005", "f": 5.4}}], "labels": [], "zoom": {"x": 1564, "w": 120, "h": 111}}, {"x": [34, 345], "wall": true, "label": "Awards", "note": "", "books": [{"t": "Futuristic Leadership", "s": "Mohammed Bin Rashid Innovation Fund and Dubai Future Foundation", "slug": "award-ceremony-by-mbrif-and-dff", "p": ["During the award ceremony by the Mohammed Bin Rashid Innovation Fund and the Dubai Future Foundation, I was honored to receive my certificate from Mr. Amr Abdelraouf Al-Awadi, Executive Director of the Special Projects Department at the Dubai Future Foundation, and Ms. Shamma BinTouq, Projects Manager at the Dubai Future Foundation. Their dedication to fostering innovation was evident throughout, as the ceremony celebrated innovative ideas transformed into impactful projects."], "yt": "TvQar8I-fjY", "g": "Leadership", "img": "img/stories/futuristic-leadership.jpg", "at": {"x": 268, "y": 380, "w": 23, "h": 68, "c": "#bcad7c", "obj": 1}}, {"t": "Sustainable Impact", "s": "Impact-Driven Innovation Company · Majra, Ministry of Economy", "slug": "recognized-as-an-impact-driven-innovation-company-in-the-inaugural-sustainable-impact-challenge-2025", "p": ["Held under the patronage and in the presence of His Excellency Abdulla bin Touq Al Marri, Minister of Economy and Chairman of Majra’s Board of Trustees, and Ms Sarah Shaw CEO of Majra alongside prominent figures such as Her Excellency Hessa Bint Essa Buhumaid, Director General of the Community Development Authority, the prestigious ceremony took place at the SEE Institute in The Sustainable City.", "The event celebrated innovative initiatives creating tangible impact across the national sustainability landscape. It aims to support impactful private sector projects that contribute to the achievement of the Sustainable Development Goals (SDGs)."], "g": "Innovation", "img": "img/stories/recognized-as-an-impact-driven-innovation-company-in-the-inaugural-sustainable-impact-challenge-2025.jpg", "at": {"x": 222, "y": 417, "w": 39, "h": 41, "c": "#9b7a4b", "obj": 1}}, {"t": "First Place Speaker", "s": "Golden trophy · International Speech Contest", "slug": "first-place-speaker", "p": ["Awarded the golden trophy for winning first place in the International Speech Contest."], "g": "Trophies", "img": "img/stories/first-place-speaker.jpg", "at": {"x": 189, "y": 622, "w": 34, "h": 48, "c": "#433825", "obj": 1}}, {"t": "Four Trophies", "s": "Won every category · international public speaking competition", "slug": "with-four-trophies-in-hand-sharifah-won-in-every-category-in-the-international-competition-for-publ", "p": ["Sharifah won in every category in the international competition for public speaking, surrounded by the best people who are the true trophies of this journey."], "g": "Trophies", "img": "img/stories/with-four-trophies-in-hand-sharifah-won-in-every-category-in-the-international-competition-for-publ.jpg", "at": {"x": 231, "y": 572, "w": 100, "h": 90, "c": "#433121", "obj": 1}}, {"t": "Government Endorsement", "s": "Awarded by H.E. Dr. Ahmad Belhoul Al Falasi, Minister of Education, and H.E. Dr. Amna Al Dahak Al Shamsi", "slug": "winner-of-the-next-founder", "p": ["Sharifah AlEssa was awarded by H.E Dr. Ahmad Belhoul Al Falasi Minister of Education and H.E. Dr. Amna Al Dahak Al Shamsi for winning NSTI The Next Founder."], "g": "Leadership", "img": "img/stories/winner-of-the-next-founder.jpg", "at": {"x": 362, "y": 411, "w": 41, "h": 36, "c": "#a49a4e", "obj": 1}}, {"t": "Hackathon", "s": "First place · DIHAD International Humanitarian Hackathon", "slug": "first-place-winner-in-international-hackathon", "p": ["Sharifah AlEssa won first place at the DIHAD International Humanitarian Hackathon with the Life Jacket Shelter, together with her team, Creative Creators from KSA.", "The challenge was the inclusion of people with disabilities in emergencies. Her humanitarian aid innovation for people of determination took first place.", "The International Humanitarian City, which supported the hackathon, then hosted her and featured her in the IHC Video Magazine (14th edition)."], "yt": "jlJz7Fd2YoU", "g": "Innovation", "at": {"x": 274, "y": 503, "w": 29, "h": 60, "c": "#60533a", "obj": 1}}], "labels": [], "zoom": {"x": 170, "w": 250, "h": 310}, "minZoom": 1.4}];
+const $=id=>document.getElementById(id);
+const view=$('view'),stage=$('stage'),drawer=$('drawer'),shelf=$('shelf'),book=$('book'),veil=$('veil');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scale=1,offX=0,offY=0,minX=0,minY=0,openIdx=-1,lastSpine=null,lastBay=null;
+sections.forEach((s,i)=>{
+ const b=document.createElement('button');b.className='bay';b.dataset.i=i;b.setAttribute('aria-label','Open the '+s.label+' shelf');
+ const y=s.y||[BAY_TOP,BAY_BOTTOM];b.style.left=s.x[0]+'px';b.style.width=(s.x[1]-s.x[0])+'px';b.style.top=y[0]+'px';b.style.height=(y[1]-y[0])+'px';
+ if(s.frame){const f=document.createElement('span');f.className='fr';const n=document.createElement('b');n.textContent='Sharifah AlEssa';const r2=document.createElement('small');r2.textContent='Architect · Founder · Speaker';f.append(n,r2);b.classList.add('frame');b.setAttribute('aria-label','About Sharifah AlEssa');b.appendChild(f);stage.appendChild(b);return}if(s.wall)b.classList.add('wall');const p=document.createElement('span');p.className='plaque';if(s.flat)p.classList.add('flat');if(s.plaque2){const a=document.createElement('small');a.textContent=s.plaque2[0];const c=document.createElement('span');c.textContent=s.plaque2[1];p.append(a,c);p.classList.add('two')}else{p.textContent=s.plaque||s.label;if(p.textContent.length>18)p.classList.add('wrap');else if(p.textContent.length>9)p.style.fontSize='11.5px'}b.appendChild(p);stage.appendChild(b);
+});
+
+// ---- every item lives on a real book, plate or trophy in the photo ----
+book.classList.add('spread');
+const cover=document.createElement('div');cover.className='cover';cover.id='bcover';cover.innerHTML='<span class="ct"></span>';book.appendChild(cover);
+const back=document.createElement('button');back.id='back';back.type='button';back.textContent='The library';back.setAttribute('aria-label','Back to the whole library');document.body.appendChild(back);
+sections.forEach((s,i)=>{
+ (s.books||[]).forEach((bk,j)=>{const a=bk.at;if(!a)return;const e=document.createElement('button');e.type='button';e.className='vol'+(a.obj?' obj':'');e.dataset.i=i;e.dataset.j=j;
+  e.style.cssText='left:'+a.x+'px;top:'+a.y+'px;width:'+a.w+'px;height:'+a.h+'px';e.setAttribute('aria-label',bk.t+(bk.s?', '+bk.s:''));e.title=bk.t;
+  if(!a.obj){const t=document.createElement('span');t.className='ti';t.textContent=bk.spine||bk.t;t.style.fontSize=(a.f||3.7)+'px';if(bk.wide)t.classList.add('wide');e.appendChild(t)}
+  stage.appendChild(e)});
+ (s.labels||[]).forEach(l=>{const p=document.createElement('span');p.className='slab'+(l.ink?' ink':'');p.textContent=l.t;p.style.left=l.x+'px';p.style.top=l.y+'px';stage.appendChild(p)});
+});
+stage.style.width=IMG_W+'px';stage.style.height=IMG_H+'px';
+let portrait=false,base=null;
+function layout(fx,fy){
+ const vw=view.clientWidth,vh=view.clientHeight;portrait=vw/vh<1.05;document.body.classList.toggle('portrait',portrait);scale=portrait?Math.max(vw/IMG_W,Math.min(vh*.6/IMG_H,.62)):Math.max(vw/IMG_W,vh*.86/IMG_H);
+ const w=IMG_W*scale,h=IMG_H*scale;minX=vw-w;minY=vh-h;
+ if(fx!==undefined){offX=vw/2-fx*w;offY=vh/2-fy*h}
+ clamp();apply();
+}
+function clamp(){const w=IMG_W*scale,h=IMG_H*scale,vw=view.clientWidth,vh=view.clientHeight;offY=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,offY));offX=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,offX))}
+let startX=null;const wallBay=stage.querySelector('.bay.wall');
+function findWall(){if(startX===null||!wallBay||wallBay.classList.contains('found'))return;if(IMG_W*scale<=view.clientWidth+2){clearTimeout(findWall.t);findWall.t=setTimeout(()=>wallBay.classList.add('found'),4500);return}if(Math.abs(offX-startX)<40)return;const cx=offX+190*scale;if(cx>30&&cx<view.clientWidth-30){wallBay.classList.add('found')}}
+function apply(){stage.style.transform=`translate(${offX}px,${offY}px) scale(${scale})`;document.body.classList.toggle('tiny',scale<2.2);document.body.classList.toggle('mini',scale<.7);document.body.classList.toggle('tight',scale<.8);const _pf=Math.min(24.5,Math.max(12.5,11.5/scale));stage.style.setProperty('--pf',_pf+'px');const _fits=IMG_W*scale<=view.clientWidth+2;document.body.classList.toggle('fits',_fits);const _vr=view.getBoundingClientRect();document.body.style.setProperty('--ib',(_vr.top+offY+IMG_H*scale)+'px');const _h=document.querySelector('.hint');if(_h)_h.textContent=_fits?'Tap a shelf name, then a book.':'Swipe along the shelves, then tap a name.';const ix=document.getElementById('idx');if(ix)ix.style.top=(view.getBoundingClientRect().top+offY+IMG_H*scale+26)+'px';findWall()}
+layout(.64,.5);startX=offX;addEventListener('resize',()=>{if(openIdx>=0){base=null;layout();base={offX,offY,scale};zoomTo(sections[openIdx])}else layout()});
+const pan=d=>{stage.classList.add('anim');offX+=d*138*scale;clamp();apply();setTimeout(()=>stage.classList.remove('anim'),950)};
+document.getElementById('prev').addEventListener('click',()=>pan(1));document.getElementById('next').addEventListener('click',()=>pan(-1));
+let drag=false,sx=0,sy=0,ox=0,oy=0,moved=false;
+view.addEventListener('pointerdown',e=>{moved=false;if(book.classList.contains('show'))return;drag=true;sx=e.clientX;sy=e.clientY;ox=offX;oy=offY});
+view.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>4){moved=true;view.classList.add('drag')}offX=ox+dx;offY=oy+dy;clamp();apply()});
+addEventListener('pointerup',()=>{drag=false;view.classList.remove('drag')});
+view.addEventListener('wheel',e=>{if(book.classList.contains('show'))return;offX-=e.deltaX;offY-=e.deltaY;clamp();apply()},{passive:true});
+const tilt=document.getElementById('tilt');
+view.addEventListener('pointermove',e=>{return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;tilt.style.transform=`rotateY(${x*1.2}deg) rotateX(${-y*.8}deg)`});
+view.addEventListener('pointerleave',()=>{if(openIdx<0)tilt.style.transform=''});
+function zoomTo(s){const z=s.zoom||{x:s.x[0],y:(s.y||[BAY_TOP])[0],w:s.x[1]-s.x[0],h:200};const vw=view.clientWidth,vh=view.clientHeight;
+ let k=Math.min(vw*.94/z.w,vh*.82/z.h);k=Math.max(k,s.minZoom||(portrait?2.3:3.0),scale);k=Math.min(k,3.8);
+ if(!reduce)stage.classList.add('anim');scale=k;offX=vw/2-(z.x+z.w/2)*k;offY=vh/2-(z.y+z.h/2)*k;clamp();apply();setTimeout(()=>stage.classList.remove('anim'),950)}
+function zoomBack(){if(!base)return;if(!reduce)stage.classList.add('anim');scale=base.scale;offX=base.offX;offY=base.offY;base=null;clamp();apply();setTimeout(()=>stage.classList.remove('anim'),950)}
+function openShelf(i,bay){
+ if(!base)base={offX,offY,scale};openIdx=i;lastBay=bay;const s=sections[i];zoomTo(s);
+ document.querySelectorAll('.bay').forEach(b=>b.classList.toggle('on',b===bay));
+ document.querySelectorAll('.vol').forEach(v=>v.classList.toggle('lit',+v.dataset.i===i));
+ document.body.classList.add('reading');
+ if(s.books.length===1&&(s.contact||s.bio)){setTimeout(()=>{const v=stage.querySelector('.vol[data-i="'+i+'"]');v&&openBook(s.books[0],v,s.label)},reduce?0:1000)}
+ else setTimeout(()=>{const f=stage.querySelector('.vol.lit');f&&f.focus({preventScroll:true})},reduce?0:950);
+}
+function closeShelf(){if(openIdx<0)return;closeBook(true);openIdx=-1;zoomBack();document.body.classList.remove('reading');document.querySelectorAll('.bay').forEach(b=>b.classList.remove('on'));document.querySelectorAll('.vol').forEach(v=>v.classList.remove('lit'));if(location.hash)history.replaceState(null,'',location.pathname+location.search);lastBay&&lastBay.focus({preventScroll:true})}
+function fillPages(bk,label){
+ const pic=$('bpic');pic.innerHTML='';pic.className='pg l';pic.style.background='';const body=$('bbody');body.innerHTML='';
+ const add=(txt,cls)=>{const p=document.createElement('p');if(cls)p.className=cls;p.textContent=txt;body.appendChild(p)};
+ $('bk').textContent=bk.g&&bk.g!==label?label+' · '+bk.g:label;$('btitle').textContent=bk.t;
+ if(bk.kind==='contact'){$('bk').textContent='Contact';
+  const c=document.createElement('div');c.className='card env';const a=document.createElement('a');a.className='cta mail';a.href='mailto:info@SharifahAlEssa.com';a.textContent='info@SharifahAlEssa.com';a.setAttribute('aria-label','Email Sharifah AlEssa');c.appendChild(a);pic.appendChild(c);pic.classList.add('plain');
+  add('info@SharifahAlEssa.com','em');const row=document.createElement('p');row.className='links';
+  [['LJS1.com','https://www.LJS1.com'],['LinkedIn','https://www.linkedin.com/in/sharifah-alessa-89a3b5127'],['Substack','https://substack.com/@sharifahalessa']].forEach(([t,h],n)=>{if(n){const d=document.createElement('span');d.textContent=' · ';d.setAttribute('aria-hidden','true');row.appendChild(d)}const l=document.createElement('a');l.className='li';l.href=h;l.target='_blank';l.rel='noopener';l.textContent=t;row.appendChild(l)});body.appendChild(row);return}
+ if(bk.kind==='bio'){$('bk').textContent='Bio';const im=document.createElement('img');im.src='img/bio.jpg';im.alt='Portrait of Sharifah AlEssa in front of her library';pic.appendChild(im);
+  ['Architect Sharifah AlEssa is a pioneer in Relief Architecture, rethinking how we respond to crises.','With a foundation in Architectural Engineering and a Master of Arts in Leadership and Innovation, she joins thoughtful design with real-world impact.','Her flagship, LJS1, is the first upgrade to the life jacket in thirty years, patented.','She has delivered keynote speeches and moderated high-profile discussions on stages around the world.','Her mission? To design the helping hand in times of need.'].forEach(x=>add(x,'st'));return}
+ if(bk.kind==='vmv'){$('bk').textContent='Venture · LJS1';pic.classList.add('title');const c=document.createElement('span');c.innerHTML='Vision<br>Mission<br>Values';pic.appendChild(c);
+  [['Vision','Create creative impact.'],['Mission','Designing the helping hand in times of need.'],['Values','Flexibility and uniqueness, shaping every solution with intention.']].forEach(([k,v])=>{add(k,'vk');add(v,'vv')});return}
+ if(bk.vid){const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=bk.vid;pic.appendChild(v);pic.classList.add('dark')}
+ else if(bk.yt){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+bk.yt;f.title=bk.t;f.allow='encrypted-media; picture-in-picture';f.allowFullscreen=true;pic.appendChild(f);pic.classList.add('dark')}
+ else if(bk.imgs){pic.classList.add('gal');bk.imgs.forEach(([src,cap])=>{const f=document.createElement('figure');const im=document.createElement('img');im.src=src;im.alt=cap||bk.t;im.loading='lazy';f.appendChild(im);if(cap){const c=document.createElement('figcaption');c.textContent=cap;f.appendChild(c)}pic.appendChild(f)})}
+ else if(bk.img){const im=document.createElement('img');im.src=bk.img;im.alt=bk.t;if(bk.fit){im.style.objectFit='contain';pic.classList.add('white')}pic.appendChild(im)}
+ else{pic.classList.add('title');const c=document.createElement('span');c.textContent=bk.t;pic.appendChild(c)}
+ if(bk.s)add(bk.s,'sub');if(bk.y)add(bk.y,'y');if(bk.d)add(bk.d);if(bk.p)bk.p.forEach(x=>add(x,'st'));
+ if(bk.yt&&!bk.vid){const a=document.createElement('a');a.className='ylink';a.textContent='Watch on YouTube';a.href='https://youtu.be/'+bk.yt;a.target='_blank';a.rel='noopener';body.appendChild(a)}
+ if(bk.link){const a=document.createElement('a');a.className='cta';a.textContent=bk.link[0];a.href=bk.link[1];if(/^https?:/.test(bk.link[1])){a.target='_blank';a.rel='noopener'}if(/\.pdf$/.test(bk.link[1])){a.setAttribute('download','LJS1-Catalogue.pdf');const href=bk.link[1];a.addEventListener('click',async e=>{if(!(window.claude&&window.claude.use))return;e.preventDefault();try{const d=await window.claude.use('downloads');if(!d){window.open(href,'_blank','noopener');return}const blob=await (await fetch(href)).blob();await d.save({filename:'LJS1-Catalogue.pdf',data:blob})}catch(x){if(!x||x.code!=='declined')window.open(href,'_blank','noopener')}})}body.appendChild(a)}
+}
+function leather(c){const m=/^#(..)(..)(..)$/.exec(c||'');if(!m)return '#4a2418';const v=[1,2,3].map(k=>Math.round(parseInt(m[k],16)*.62));return 'rgb('+v.join(',')+')'}
+function openBook(bk,sp,label){
+ if(book.classList.contains('show'))closeBook(true);
+ lastSpine=sp;fillPages(bk,label);book.style.setProperty('--hide',bk.at&&bk.at.c?leather(bk.at.c):'#4a2418');cover.querySelector('.ct').textContent=bk.t;
+ veil.classList.add('show');book.classList.add('show');$('bpic').scrollTop=0;book.querySelector('.pg.r').scrollTop=0;
+ if(reduce){cover.style.display='none';$('bclose').focus({preventScroll:true});return}
+ const r=sp.getBoundingClientRect();sp.classList.add('out');
+ const pull=document.createElement('div');pull.className='pull'+(bk.at&&bk.at.obj?' obj':'');const k=scale;
+ pull.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;background-size:'+(IMG_W*k)+'px '+(IMG_H*k)+'px;background-position:'+(-bk.at.x*k)+'px '+(-bk.at.y*k)+'px';
+ document.body.appendChild(pull);book.classList.add('closed');cover.style.display='';
+ const cr=cover.getBoundingClientRect();
+ pull.animate([{transform:'none',boxShadow:'0 0 0 rgba(0,0,0,0)'},{transform:'translateY(-4%) scale(1.12)',boxShadow:'0 18px 30px rgba(0,0,0,.6)',offset:.45},{transform:'translate('+(cr.left+cr.width/2-(r.left+r.width/2))+'px,'+(cr.top+cr.height/2-(r.top+r.height/2))+'px) scale('+(cr.height/r.height*.9)+')',opacity:0}],{duration:1050,easing:'cubic-bezier(.35,.1,.25,1)',fill:'forwards'}).onfinish=()=>pull.remove();
+ const sx=r.width/cr.width,sy=r.height/cr.height,dx=r.left+r.width/2-(cr.left+cr.width/2),dy=r.top+r.height/2-(cr.top+cr.height/2);
+ const grow=cover.animate([{transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:0},{transform:'translate('+dx*.3+'px,'+dy*.3+'px) scale('+Math.max(sx,.35)+','+Math.max(sy,.6)+')',opacity:.9,offset:.55},{transform:'none',opacity:1}],{duration:1050,easing:'cubic-bezier(.35,.1,.25,1)'});
+ grow.onfinish=()=>{const op=cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-178deg)'}],{duration:1100,easing:'cubic-bezier(.45,.05,.25,1)',fill:'forwards'});
+  setTimeout(()=>book.classList.remove('closed'),480);op.onfinish=()=>{cover.style.display='none';op.cancel()};$('bclose').focus({preventScroll:true})};
+}
+function closeBook(quiet){if(!book.classList.contains('show'))return;book.querySelectorAll('video').forEach(v=>v.pause());book.querySelectorAll('iframe').forEach(x=>x.remove());
+ const done=()=>{book.classList.remove('show','closed');veil.classList.remove('show');cover.style.display='';document.querySelectorAll('.vol.out').forEach(v=>v.classList.remove('out'));if(!quiet&&lastSpine)lastSpine.focus({preventScroll:true})};
+ if(reduce||quiet){done();return}book.animate([{opacity:1,transform:'translate(-50%,-50%)'},{opacity:0,transform:'translate(-50%,-48%) scale(.96)'}],{duration:320,easing:'ease-in'}).onfinish=done}
+stage.addEventListener('click',e=>{if(moved)return;const v=e.target.closest('.vol');if(v){const i=+v.dataset.i,s=sections[i];const bk=s.books[+v.dataset.j];if(openIdx!==i){const bay=stage.querySelector('.bay[data-i="'+i+'"]');openShelf(i,bay);if(!(s.books.length===1&&(s.contact||s.bio)))setTimeout(()=>openBook(bk,v,s.label),reduce?0:980);return}openBook(bk,v,s.label);return}
+ const b=e.target.closest('.bay');if(!b)return;const i=+b.dataset.i;if(i===openIdx)return;openShelf(i,b)});
+back.addEventListener('click',closeShelf);
+$('dclose').addEventListener('click',closeShelf);$('bclose').addEventListener('click',()=>closeBook());veil.addEventListener('click',()=>closeBook());
+
+// ---- a shelf can be opened by its address, like /#contact ----
+const sid=s=>s.label.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1));const i=sections.findIndex(s=>sid(s)===h);if(i>=0&&i!==openIdx){const bay=stage.querySelector('.bay[data-i="'+i+'"]');openShelf(i,bay)}}
+fromHash();addEventListener('hashchange',fromHash);
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(book.classList.contains('show'))closeBook();else closeShelf()}});
+}
+</script>
+</body>
+</html>
